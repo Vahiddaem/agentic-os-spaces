@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="emerald" data-page="rv">
+<html lang="en" dir="ltr" data-theme="paper" data-page="rv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -737,14 +737,18 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
   --positive:#f0c15a;
 }
 :root[data-page=rv][data-theme=paper] {
-  --ink:#2a1a10; --muted:#5c4a38; --accent:#8f3d18; --solid:#f7f0e2;
-  --ground:linear-gradient(100deg,#ebc38a 0%,#e0b88a 40%,#e8c9a8 100%);
-  --panel:rgba(247,240,226,.88); --panel-2:rgba(236,224,200,.68); --pan:var(--panel); --pan-2:var(--panel-2);
-  --surface:linear-gradient(145deg,rgba(247,240,226,.92),rgba(247,240,226,.78));
+  --ink:#2b170d; --muted:#5e4a3a; --accent:#a2451f; --solid:#f9f0e4;
+  --ground:linear-gradient(100deg,#f1c892 0%,#e6ac82 30%,#d79373 62%,#c77c5d 100%);
+  --panel:rgba(249,240,228,0.88); --panel-2:rgba(240,220,198,0.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(249,240,228,0.92),rgba(249,240,228,0.78));
   --surface-raised:var(--panel); --chat-surface:var(--solid);
-  --line:rgba(42,26,16,.28); --soft:rgba(42,26,16,.12);
-  --silver:linear-gradient(180deg,#8f3d18,#6a2c12); --on-silver:#f7f0e2;
-  --positive:#8a5a10;
+  --sheet:linear-gradient(145deg,#f9f0e4,#f0dcc6);
+  --chip-surface:rgba(162,69,31,0.13);
+  --line:rgba(43,23,13,0.28); --soft:rgba(43,23,13,0.12);
+  --silver:linear-gradient(180deg,#b8582e,#7a3212); --on-silver:#f9f0e4;
+  --positive:#a2451f; --warning:#815b1a; --negative:#a03b28;
+  --try-stage:var(--solid);
+  color-scheme:light;
 }
 :root[data-page=rv][data-canvas=transparent] {
   --ground:transparent; --stage-ink:#2a1a10; --stage-muted:#5c4a38; --stage-selected:#f3e6d0;
@@ -899,10 +903,10 @@ window.SMIcons = (() => {
   // All catalog entries, offers, observations and customers are invented for this interface.
   const partSeeds = [
     {id:"US1", name:["Usage plan with prepaid credits","طرح مصرفی با اعتبار پیش‌پرداخت"], family:"usage", maker:"Studio (sample)", unit:90, days:14, quality:88, scope:"ours"},
-    {id:"US2", name:["Metered usage, no minimum","مصرف سنجشی، بدون حداقل"], family:"usage", maker:"Library (sample)", unit:60, days:21, quality:76, scope:"global"},
+    {id:"US2", name:["Metered usage, no minimum","مصرف سنجشی، بدون حداقل"], family:"usage", maker:"Sample provider", unit:60, days:21, quality:76, scope:"global"},
     {id:"MP1", name:["Middle plan that frames the best plan","طرح میانی که طرح برتر را معقول جلوه می‌دهد"], family:"usage", maker:"Studio (sample)", unit:150, days:10, quality:90, scope:"ours"},
     {id:"OC1", name:["Per-outcome fee with a defined result","کارمزد به‌ازای نتیجهٔ تعریف‌شده"], family:"outcome", maker:"Studio (sample)", unit:250, days:15, quality:91, scope:"ours"},
-    {id:"OC2", name:["Outcome fee with a cap","کارمزد نتیجه‌محور با سقف"], family:"outcome", maker:"Library (sample)", unit:200, days:12, quality:84, scope:"global"},
+    {id:"OC2", name:["Outcome fee with a cap","کارمزد نتیجه‌محور با سقف"], family:"outcome", maker:"Sample provider", unit:200, days:12, quality:84, scope:"global"},
     {id:"ST1", name:["Per person plus AI use","به‌ازای فرد به‌علاوهٔ مصرف هوش مصنوعی"], family:"seat", maker:"Studio (sample)", unit:120, days:9, quality:87, scope:"ours"}
   ];
   const families = {"usage":["Usage-based","مصرف‌محور"], "outcome":["Outcome-based","نتیجه‌محور"], "seat":["Per person plus AI use","به‌ازای فرد به‌علاوهٔ مصرف هوش مصنوعی"]};
@@ -1039,7 +1043,7 @@ function render(container,key,config={}){
         ${field(w("Price point · USD (sample)","نقطهٔ قیمت · دلار (نمونه)"),'<input name="unit" type="number" required min="1" max="999999" step="1">')}
         ${field(w("Days to test · days","روز تا آزمون · روز"),'<input name="days" type="number" required min="1" max="365" step="1">')}</div>
         <div class="v-actions"><button class="v-btn v-primary" type="submit">${w("Save component","ذخیرهٔ مؤلفه")}</button>${button("custom",w("Cancel","لغو"))}</div></form>`;
-      return tabbar(w("Catalog scope","دامنه فهرست"),"scope",[["all",w("All components","همهٔ مؤلفه‌ها")],["ours",w("Our components","مؤلفه‌ها ما")],["global",w("Library components","مؤلفه‌ها کتابخانه")],["custom",w("Custom","سفارشی")]],data.partsScope)
+      return tabbar(w("Catalog scope","دامنه فهرست"),"scope",[["all",w("All components","همهٔ مؤلفه‌ها")],["ours",w("Our components","مؤلفه‌ها ما")],["global",w("Shared components","مؤلفه‌ها مشترک")],["custom",w("Custom","سفارشی")]],data.partsScope)
         +`<form class="v-form" data-form="search"><div class="v-form-grid">${field(w("Search components","جست‌وجوی مؤلفه‌ها"),`<input type="search" name="query" maxlength="70" value="${esc(data.partsQuery)}">`)}${field(w("Model","مدل"),select("catalog-family",familyOptions,data.family))}</div>
         <div class="v-actions"><button type="submit" class="v-btn">${w("Search","جست‌وجو")}</button>${button("clear-search",w("Clear filters","پاک‌کردن فیلترها"))}</div></form>`
         +table([w("Component","مؤلفه"),w("Price point","نقطهٔ قیمت"),w("Days to test","روز تا آزمون"),w("Plan set","مجموعه طرح")],rows,w("No components match these filters.","هیچ مؤلفه با این فیلترها مطابقت ندارد."))
@@ -1651,12 +1655,12 @@ function render(container,key,config={}){
     ["solutions","The Federation Hall · agent (capital-request ranking)","The Federation Hall · agent (capital-request ranking)","Ranks each venture’s request for capital by return. A person decides the allocations.","Ranks each venture’s request for capital by return. A person decides the allocations."],
     ["margin","The Winter Reserve · team agents (bid for cash monthly)","The Winter Reserve · team agents (bid for cash monthly)","Each month, teams bid for a share of the cash the business can actually afford to spend.","Each month, teams bid for a share of the cash the business can actually afford to spend."],
     ["sales","The Founder’s Key Chain · funding agent","The Founder’s Key Chain · funding agent","Lists every way to raise the same money and prices each in votes given up, so founders choose by the cost in control, not only the cost in money.","Lists every way to raise the same money and prices each in votes given up, so founders choose by the cost in control, not only the cost in money."],
-    ["delivery","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["coach","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["catalog","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["workflow","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["quality","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["records","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."]
+    ["delivery","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["coach","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["catalog","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["workflow","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["quality","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["records","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."]
   ];
   const shortNames=["Result Scale", "Venture Nursery", "Venture Nursery", "Federation Hall", "Winter Reserve", "Founder’s Key Chain", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview"];
   const shortFa=["Result Scale", "Venture Nursery", "Venture Nursery", "Federation Hall", "Winter Reserve", "Founder’s Key Chain", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];

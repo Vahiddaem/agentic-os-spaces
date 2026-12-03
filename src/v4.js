@@ -1,4 +1,4 @@
-/* Landing v3. Browser script for the preview pages. Nothing is sent anywhere unless a visitor submits the form. */
+/* Landing v4. Browser script for the preview pages. Nothing is sent anywhere unless a visitor submits the form. */
 (() => {
   'use strict';
 
@@ -15,7 +15,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pageId = root.dataset.page || 'hub';
-  const VERTICAL = { gm: 'First Harbour', bw: 'Brand World', cl: 'Kingdom', rv: 'Civilization', sm: 'SalesMate-style example', hub: 'Not sure', 'not-sure': 'Not sure' };
+  const VERTICAL = { gm: 'First Harbour', bw: 'Brand World', cl: 'Kingdom', rv: 'Civilization', hub: 'Not sure', 'not-sure': 'Not sure' };
   const WAY_LABEL = { 'with-us': 'Application', 'run-yourself': 'Waitlist' };
 
   /* ---- preferences: language, theme (also via ?lang=fa&theme=paper) ---- */
@@ -23,7 +23,7 @@
   try { prefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch { prefs = {}; }
   const q = new URLSearchParams(location.search);
   let lang = q.get('lang') || prefs.lang || 'en';
-  let theme = q.get('theme') || prefs.theme || 'emerald';
+  let theme = 'paper'; /* v4 ships the Paper theme only */
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify({ lang, theme })); } catch { /* ignore */ } };
   const T = (en, fa) => (lang === 'fa' ? fa : en);
 
@@ -120,7 +120,7 @@
       hideStatus();
       if (!rec.name) { showStatus('error', 'Name is missing', 'نام وارد نشده', 'Please add your name.', 'لطفاً نام خود را بنویسید.'); form.elements.name.focus(); return; }
       if (!validEmail(rec.email)) { showStatus('error', 'Email looks wrong', 'ایمیل درست نیست', 'Please check the email address.', 'لطفاً نشانی ایمیل را بررسی کنید.'); form.elements.email.focus(); return; }
-      if (!rec.way) { showStatus('error', 'Please choose a way in', 'لطفاً یک راه ورود برگزینید', 'Choose \u201cWe do it with you\u201d or \u201cRun it yourself (waitlist)\u201d.', '«با شما انجامش می‌دهیم» یا «خودتان اجرا کنید (فهرست انتظار)» را برگزینید.'); form.elements.way.focus(); return; }
+      if (!rec.way) { showStatus('error', 'Please choose a way in', 'لطفاً یک راه ورود برگزینید', 'Choose \u201cWork with us\u201d or \u201cRun it yourself (waitlist)\u201d.', '«کار با ما» یا «خودتان اجرا کنید (فهرست انتظار)» را برگزینید.'); form.elements.way.focus(); return; }
       if (rec.way === 'with-us' && !rec.need) { showStatus('error', 'The outcome is missing', 'نتیجهٔ موردنظر وارد نشده', 'Please say what outcome you need, and by when.', 'لطفاً بنویسید چه نتیجه‌ای لازم دارید و تا چه زمانی.'); form.elements.need.focus(); return; }
 
       const btn = $('#submit-btn'); if (btn) btn.disabled = true;
@@ -169,9 +169,8 @@
   }
 
   function bindChrome() {
-    $$('[data-theme-set]').forEach((b) => b.addEventListener('click', () => { theme = b.dataset.themeSet; applyTheme(); savePrefs(); }));
-    $$('[data-lang-set]').forEach((b) => b.addEventListener('click', () => {
-      lang = b.dataset.langSet; applyLang(); savePrefs();
+        $$('[data-lang-set]').forEach((b) => b.addEventListener('click', () => {
+      lang = b.dataset.langSet; applyLang(); savePrefs(); if (window.AliaShapes) window.AliaShapes.paintAll();
       const s = $('#form-status');
       if (s && !s.hidden && s.dataset.titleEn) { s.firstChild.textContent = T(s.dataset.titleEn, s.dataset.titleFa); s.lastChild.textContent = T(s.dataset.bodyEn, s.dataset.bodyFa); }
     }));

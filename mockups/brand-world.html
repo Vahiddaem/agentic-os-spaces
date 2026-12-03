@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="emerald" data-page="bw">
+<html lang="en" dir="ltr" data-theme="paper" data-page="bw">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -737,14 +737,18 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
   --positive:#ff9b7c;
 }
 :root[data-page=bw][data-theme=paper] {
-  --ink:#2a1228; --muted:#5c4454; --accent:#8b2458; --solid:#f8efe8;
-  --ground:linear-gradient(100deg,#f0b8a8 0%,#e8c0c8 40%,#d5b8d0 100%);
-  --panel:rgba(248,239,232,.88); --panel-2:rgba(239,220,214,.68); --pan:var(--panel); --pan-2:var(--panel-2);
-  --surface:linear-gradient(145deg,rgba(248,239,232,.92),rgba(248,239,232,.78));
+  --ink:#261024; --muted:#594555; --accent:#6e2a5e; --solid:#faf1f0;
+  --ground:linear-gradient(100deg,#eeab8e 0%,#dba8a8 28%,#c49fbd 62%,#ac93bf 100%);
+  --panel:rgba(250,241,240,0.88); --panel-2:rgba(237,219,224,0.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(250,241,240,0.92),rgba(250,241,240,0.78));
   --surface-raised:var(--panel); --chat-surface:var(--solid);
-  --line:rgba(42,18,40,.28); --soft:rgba(42,18,40,.12);
-  --silver:linear-gradient(180deg,#7a1e4e,#5a1840); --on-silver:#f8efe8;
-  --positive:#9a2e4a;
+  --sheet:linear-gradient(145deg,#faf1f0,#eddbe0);
+  --chip-surface:rgba(110,42,94,0.13);
+  --line:rgba(38,16,36,0.28); --soft:rgba(38,16,36,0.12);
+  --silver:linear-gradient(180deg,#84407a,#4f1a45); --on-silver:#faf1f0;
+  --positive:#7a2e68; --warning:#815b1a; --negative:#a03b28;
+  --try-stage:var(--solid);
+  color-scheme:light;
 }
 :root[data-page=bw][data-canvas=transparent] {
   --ground:transparent; --stage-ink:#2a1228; --stage-muted:#5c4454; --stage-selected:#f3dce8;
@@ -899,12 +903,12 @@ window.SMIcons = (() => {
   // All catalog entries, offers, observations and customers are invented for this interface.
   const partSeeds = [
     {id:"ID1", name:["Identity set and design tokens","مجموعهٔ هویت و توکن‌های طراحی"], family:"communication", maker:"Studio (sample)", unit:2400, days:10, quality:94, scope:"ours"},
-    {id:"ID2", name:["Compact identity set","مجموعهٔ هویت فشرده"], family:"communication", maker:"Library (sample)", unit:900, days:6, quality:82, scope:"global"},
+    {id:"ID2", name:["Compact identity set","مجموعهٔ هویت فشرده"], family:"communication", maker:"Sample provider", unit:900, days:6, quality:82, scope:"global"},
     {id:"PR1", name:["Packaging and label system","سامانهٔ بسته‌بندی و برچسب"], family:"product", maker:"Studio (sample)", unit:1800, days:12, quality:90, scope:"ours"},
     {id:"SP1", name:["Counter and signage kit","کیت پیشخوان و تابلو"], family:"space", maker:"Studio (sample)", unit:1500, days:14, quality:88, scope:"ours"},
     {id:"SV1", name:["Service script and tone guide","متن خدمت و راهنمای لحن"], family:"service", maker:"Studio (sample)", unit:700, days:7, quality:91, scope:"ours"},
-    {id:"HM1", name:["Staff brand guide","راهنمای برند برای کارکنان"], family:"human", maker:"Library (sample)", unit:600, days:5, quality:86, scope:"global"},
-    {id:"AG1", name:["Agent voice guide","راهنمای صدای عامل"], family:"agent", maker:"Library (sample)", unit:500, days:22, quality:80, scope:"global"}
+    {id:"HM1", name:["Staff brand guide","راهنمای برند برای کارکنان"], family:"human", maker:"Sample provider", unit:600, days:5, quality:86, scope:"global"},
+    {id:"AG1", name:["Agent voice guide","راهنمای صدای عامل"], family:"agent", maker:"Sample provider", unit:500, days:22, quality:80, scope:"global"}
   ];
   const families = {"product":["Product","محصول"], "service":["Service","خدمت"], "space":["Space","فضا"], "communication":["Communication","ارتباط"], "human":["Human","انسان"], "agent":["Agent","عامل"]};
   const sample = {id:"BW-204", company:"Sample company (mockup)", title:["Sample brand world, first touchpoints","دنیای برند نمونه، نخستین نقاط تماس"],text:["Make the identity, the shop counter, the service script and the staff guide look and feel like one brand. Rollout within 18 days. Invented brief for this mockup.","هویت، پیشخوان فروشگاه، متن خدمت و راهنمای کارکنان را یک‌پارچه کنید. استقرار ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"world",file:"sample-brand-brief.pdf"};
@@ -1040,7 +1044,7 @@ function render(container,key,config={}){
         ${field(w("Build estimate · USD (sample)","برآورد ساخت · دلار (نمونه)"),'<input name="unit" type="number" required min="1" max="999999" step="1">')}
         ${field(w("Time to ready · days","زمان آماده‌شدن · روز"),'<input name="days" type="number" required min="1" max="365" step="1">')}</div>
         <div class="v-actions"><button class="v-btn v-primary" type="submit">${w("Save asset","ذخیرهٔ دارایی")}</button>${button("custom",w("Cancel","لغو"))}</div></form>`;
-      return tabbar(w("Catalog scope","دامنه فهرست"),"scope",[["all",w("All assets","همهٔ دارایی‌ها")],["ours",w("Our assets","دارایی‌ها ما")],["global",w("Library assets","دارایی‌ها کتابخانه")],["custom",w("Custom","سفارشی")]],data.partsScope)
+      return tabbar(w("Catalog scope","دامنه فهرست"),"scope",[["all",w("All assets","همهٔ دارایی‌ها")],["ours",w("Our assets","دارایی‌ها ما")],["global",w("Shared assets","دارایی‌ها مشترک")],["custom",w("Custom","سفارشی")]],data.partsScope)
         +`<form class="v-form" data-form="search"><div class="v-form-grid">${field(w("Search assets","جست‌وجوی دارایی‌ها"),`<input type="search" name="query" maxlength="70" value="${esc(data.partsQuery)}">`)}${field(w("Touchpoint","نقطهٔ تماس"),select("catalog-family",familyOptions,data.family))}</div>
         <div class="v-actions"><button type="submit" class="v-btn">${w("Search","جست‌وجو")}</button>${button("clear-search",w("Clear filters","پاک‌کردن فیلترها"))}</div></form>`
         +table([w("Asset","دارایی"),w("Build estimate","برآورد ساخت"),w("Time to ready","زمان آماده‌شدن"),w("Plan","طرح")],rows,w("No assets match these filters.","هیچ دارایی با این فیلترها مطابقت ندارد."))
@@ -1650,14 +1654,14 @@ function render(container,key,config={}){
     ["market","The Belief Livery · listening agent","The Belief Livery · listening agent","Gathers what the people who live the belief say, in their own words, and ties it to the product. Nothing is published without their consent.","Gathers what the people who live the belief say, in their own words, and ties it to the product. Nothing is published without their consent."],
     ["sourcing","The Way-of-Working Kit · design agent","The Way-of-Working Kit · design agent","Builds a walkable model of the format from the crowd’s own photos, purchases and places, and lets members walk through it and change it before anyone signs it off — so product, service, space, communication, people and agents can line up.","Builds a walkable model of the format from the crowd’s own photos, purchases and places, and lets members walk through it and change it before anyone signs it off — so product, service, space, communication, people and agents can line up."],
     ["solutions","The Insider’s Camera · scene-mapping agent","The Insider’s Camera · scene-mapping agent","Maps everything the scene already makes — films, zines, mixes, long threads — and marks the stories members keep asking for that nobody tells, so the communication studio fills a gap instead of crowding out the scene’s own work.","Maps everything the scene already makes — films, zines, mixes, long threads — and marks the stories members keep asking for that nobody tells, so the communication studio fills a gap instead of crowding out the scene’s own work."],
-    ["margin","The Mascot Foundry · agent (drafts bibles from approved designs)","The Mascot Foundry · agent (drafts bibles from approved designs)","Drafts the design bible from approved designs, so a brand can be spread across products — in this library card, toys, clothing, games, parks and partnerships — with a person approving which ones spread.","Drafts the design bible from approved designs, so a brand can be spread across products — in this library card, toys, clothing, games, parks and partnerships — with a person approving which ones spread."],
+    ["margin","The Mascot Foundry · agent (drafts bibles from approved designs)","The Mascot Foundry · agent (drafts bibles from approved designs)","Drafts the design bible from approved designs, so a brand can be spread across products — toys, clothing, games, parks and partnerships — with a person approving which ones spread.","Drafts the design bible from approved designs, so a brand can be spread across products — toys, clothing, games, parks and partnerships — with a person approving which ones spread."],
     ["sales","The Crew Patch · agent (core-member panel test)","The Crew Patch · agent (core-member panel test)","Tests a proposed change with a panel of core members and summarises their reaction before the badge or identity changes.","Tests a proposed change with a panel of core members and summarises their reaction before the badge or identity changes."],
     ["delivery","The Purpose Shareholder · agent (published limits)","The Purpose Shareholder · agent (published limits)","Keeps a standing map of what the purpose will allow, and flags deals that would strip it before they are made.","Keeps a standing map of what the purpose will allow, and flags deals that would strip it before they are made."],
-    ["coach","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["catalog","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["workflow","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["quality","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
-    ["records","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."]
+    ["coach","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["catalog","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["workflow","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["quality","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
+    ["records","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."]
   ];
   const shortNames=["Crowd’s Light", "Belief Livery", "Way-of-Working Kit", "Insider’s Camera", "Mascot Foundry", "Crew Patch", "Purpose Shareholder", "Preview", "Preview", "Preview", "Preview", "Preview"];
   const shortFa=["Crowd’s Light", "Belief Livery", "Way-of-Working Kit", "Insider’s Camera", "Mascot Foundry", "Crew Patch", "Purpose Shareholder", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];
