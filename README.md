@@ -1,33 +1,21 @@
-# Agentic OS public storefront (promise pages)
+# Alia Flow landing (v3)
 
-Standalone offline pages for the public shelf of spaces. Open `index.html` in a browser, or host the whole folder as a static site.
+**Alia Flow** — Your trusted leadership or kingdom partner.
 
-| File | What it is |
-| --- | --- |
-| `index.html` | Front hub: Agentic OS, the shelf of spaces, how a space works, early-access form |
-| `salesmate.html` | SalesMate — available for pilots and early access (the control) |
-| `marketing-branding.html` | Marketing & Branding space — not built yet |
-| `artist-studio.html` | Artist Studio space — not built yet |
-| `customer-support.html` | Customer Support desk — not built yet |
-| `shared.css` | SalesMate design-system tokens, embedded Urbanist and Vazirmatn fonts, storefront layout |
-| `shared.js` | Events, form, theme, language, space preview, and the early-access form. Sign-ups post to the `SIGNUP_ENDPOINT` constant at the top of this file (and also keep a browser-local copy). |
-| `mockups/salesmate.html` | Interactive SalesMate space (the original interface reference). |
-| `mockups/marketing-branding.html` | Interactive Marketing & Branding space mockup. Invented sample records. Not built yet. |
-| `mockups/artist-studio.html` | Interactive Artist Studio space mockup. Invented sample records. Not built yet. |
-| `mockups/customer-support.html` | Interactive Customer Support desk mockup. Invented sample records. Not built yet. |
+Published to GitHub Pages: https://vahiddaem.github.io/agentic-os-spaces/
 
-Each promise page embeds its mockup in a “Try the space” section (`?canvas=transparent`) and links to the same file for a full-screen view.
+The pages remain a preview draft. Values only Vahid can still give appear as `[Vahid fills]`. There is no booking link: the 30-minute call is an application, and Vahid, with Alia Flow, chooses whom to call.
 
-## Sign-up capture
+| Circle | id | Page | Mockup | Purpose line |
+|---|---|---|---|---|
+| 1 First Harbour | gm | first-harbour.html | mockups/first-harbour.html | Get your product to market. |
+| 2 Brand World | bw | brand-world.html | mockups/brand-world.html | Build a brand world around it, so every touchpoint delivers more than it promises. |
+| 3 Kingdom | cl | kingdom.html | mockups/kingdom.html | Own the whole domain of your value proposition, with the community that grows it. |
+| 4 Civilization | rv | civilization.html | mockups/civilization.html | Turn that domain into new ventures that serve it, funded from inside and outside. |
+| (secondary example) | sm | salesmate.html | mockups/salesmate.html | — |
 
-Forms post to `SIGNUP_ENDPOINT` when it is set, and always store a copy in this browser (`localStorage` keys `demoDoor.public.signups.v1` and `demoDoor.public.events.v1`). Event types: `page_view`, `plan_click`, `cta_click`, `sign_up`. Trial ids match the Demo Door back-office console: `sm`, `mb`, `as`, `cs`. UTM parameters and the referrer are stored for later genuine-count filtering. A hidden honeypot field (`website`) is ignored on submit. No payment is taken. Do not submit a test sign-up against the live endpoint unless you mean it to reach the inbox.
+Doors: A “We do it with you” (primary: apply for a 30-minute call) and B “Run it yourself” (waitlist only, on-premises OS from $100,000, no date). Door A is $15,000 a month, about three months’ setup (about $50,000).
 
-Intended host: GitHub Pages from the public repository `Vahiddaem/agentic-os-spaces` (this folder as the site root, excluding `previews/` and `test/`).
+Form: Formsubmit alias `https://formsubmit.co/ajax/96e7fcb2e5fe8e480a42a85c22716b13`. The first activation was bound to a local preview host; the public GitHub Pages host may need a separate activation before live submissions are forwarded. Failed-send contact: Vahid.daeminanloo@gmail.com.
 
-## Themes and language
-
-Emerald glass · blue is the default; Paper is in the header. English / فارسی flips layout to RTL. Preferences stay in this browser.
-
-## Colour
-
-SalesMate keeps the original blue and mint. Marketing & Branding, Artist Studio, and the Customer Support desk each have their own Emerald and Paper palettes (tokens only — the layout is unchanged). The hub is a neutral slate; each shelf card carries that space's accent.
+Rebuild: `cd src && python3 build_mockups_v3.py && python3 build_v3.py`.

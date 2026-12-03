@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="emerald" data-page="as">
+<html lang="en" dir="ltr" data-theme="emerald" data-page="cl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<meta name="description" content="Interactive mockup of an Artist Studio space. Invented sample records. Not a live product — the space is not built yet.">
+<meta name="description" content="a preview of the Alia Flow OS we're building Scripted preview with invented sample records. Not working software, and not a product you can log into today.">
 <link rel="icon" href="data:,">
-<title>Artist Studio space · interactive mockup</title>
+<title>Kingdom · a preview of the Alia Flow OS we're building</title>
 <style id="design-system">
 /* Copyright 2021 The Urbanist Project Authors (https://github.com/coreyhu/Urbanist)
 
@@ -721,44 +721,50 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 
 </style>
 <style id="space-tonality">
-:root[data-page=as] {
-  --ink:#f6f1e8; --muted:#d0bb9e; --accent:#f0c15a; --solid:#3b2212;
-  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(210,110,40,.40),transparent 62%),
-    radial-gradient(70vmax 70vmax at -10% 60%,rgba(90,40,16,.56),transparent 62%),
-    linear-gradient(180deg,#6a3a18 0%,#3b2212 55%,#1c110a 100%);
-  --panel:rgba(244,236,220,.13); --panel-2:rgba(244,236,220,.07);
-  --pan:rgba(244,236,220,.17); --pan-2:rgba(244,236,220,.10);
-  --surface:linear-gradient(145deg,rgba(244,236,220,.22),rgba(244,236,220,.08));
-  --surface-raised:linear-gradient(145deg,rgba(98,58,28,.94),rgba(40,20,10,.91));
-  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#d4b890),color-mix(in srgb,var(--solid) 92%,transparent));
-  --chip-surface:rgba(244,236,220,.17);
-  --chat-surface:linear-gradient(150deg,rgba(244,236,220,.17),rgba(244,236,220,.08));
-  --silver:linear-gradient(180deg,#fbf6ea,#e2cba6 55%,#f0e4cc); --on-silver:#2a180c;
-  --positive:#f0c15a;
+:root[data-page=cl] {
+  --ink:#eef0fb; --muted:#b9bfe0; --accent:#ff9fc0; --solid:#1b1a45;
+  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(110,90,230,.42),transparent 62%),
+    radial-gradient(70vmax 70vmax at -10% 60%,rgba(40,40,140,.58),transparent 62%),
+    linear-gradient(180deg,#2c2a74 0%,#1b1a45 55%,#0d0c26 100%);
+  --panel:rgba(232,234,252,.13); --panel-2:rgba(232,234,252,.07);
+  --pan:rgba(232,234,252,.17); --pan-2:rgba(232,234,252,.10);
+  --surface:linear-gradient(145deg,rgba(232,234,252,.22),rgba(232,234,252,.08));
+  --surface-raised:linear-gradient(145deg,rgba(50,50,130,.94),rgba(18,18,60,.91));
+  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#b4b8e2),color-mix(in srgb,var(--solid) 92%,transparent));
+  --chip-surface:rgba(232,234,252,.17);
+  --chat-surface:linear-gradient(150deg,rgba(232,234,252,.17),rgba(232,234,252,.08));
+  --silver:linear-gradient(180deg,#f6f7ff,#cdd2f0 55%,#e6e9fa); --on-silver:#14143a;
+  --positive:#ff9fc0;
 }
-:root[data-page=as][data-theme=paper] {
-  --ink:#2a1a10; --muted:#5c4a38; --accent:#8f3d18; --solid:#f7f0e2;
-  --ground:linear-gradient(100deg,#ebc38a 0%,#e0b88a 40%,#e8c9a8 100%);
-  --panel:rgba(247,240,226,.88); --panel-2:rgba(236,224,200,.68); --pan:var(--panel); --pan-2:var(--panel-2);
-  --surface:linear-gradient(145deg,rgba(247,240,226,.92),rgba(247,240,226,.78));
+:root[data-page=cl][data-theme=paper] {
+  --ink:#14143a; --muted:#444876; --accent:#a3235f; --solid:#f4f2fb;
+  --ground:linear-gradient(100deg,#bfc4f0 0%,#dcc8ec 40%,#e9c6dc 100%);
+  --panel:rgba(244,242,251,.88); --panel-2:rgba(226,222,244,.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(244,242,251,.92),rgba(244,242,251,.78));
   --surface-raised:var(--panel); --chat-surface:var(--solid);
-  --line:rgba(42,26,16,.28); --soft:rgba(42,26,16,.12);
-  --silver:linear-gradient(180deg,#8f3d18,#6a2c12); --on-silver:#f7f0e2;
-  --positive:#8a5a10;
+  --line:rgba(20,20,58,.28); --soft:rgba(20,20,58,.12);
+  --silver:linear-gradient(180deg,#3a3a8e,#262670); --on-silver:#f4f2fb;
+  --positive:#a3235f;
 }
-:root[data-page=as][data-canvas=transparent] {
-  --ground:transparent; --stage-ink:#2a1a10; --stage-muted:#5c4a38; --stage-selected:#f3e6d0;
-  --pan:rgba(59,34,18,.96);
-  --surface:linear-gradient(145deg,rgba(98,58,28,.96),rgba(40,20,10,.95));
-  --chip-surface:#5a3418; --pan-2:rgba(70,40,18,.88);
-  --chat-surface:linear-gradient(145deg,#5a3418,#3b2212);
+:root[data-page=cl][data-canvas=transparent] {
+  --ground:transparent; --stage-ink:#14143a; --stage-muted:#444876; --stage-selected:#dfe2fa;
+  --pan:rgba(27,26,69,.96);
+  --surface:linear-gradient(145deg,rgba(50,50,130,.96),rgba(18,18,60,.95));
+  --chip-surface:#34347c; --pan-2:rgba(40,40,110,.88);
+  --chat-surface:linear-gradient(145deg,#34347c,#1b1a45);
   color-scheme:light;
 }
-:root[data-page=as][data-canvas=transparent][data-theme=paper] {
-  --stage-ink:#2a1a10; --stage-muted:#5c4a38; --stage-selected:#f0e4d0;
-  --pan:var(--solid); --surface:var(--solid); --surface-raised:var(--solid); --chip-surface:#f0e4d0;
-  --pan-2:#f0e4d0; --chat-surface:var(--solid);
+:root[data-page=cl][data-canvas=transparent][data-theme=paper] {
+  --stage-ink:#14143a; --stage-muted:#444876; --stage-selected:#e6e9fa;
+  --pan:var(--solid); --surface:var(--solid); --surface-raised:var(--solid); --chip-surface:#e6e4f4;
+  --pan-2:#e6e4f4; --chat-surface:var(--solid);
 }
+</style>
+
+<style id="mock-honesty">
+.chat-note{margin:0;padding:6px 14px;font:500 11px/1.4 var(--sans);color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent);border-block:1px solid var(--line)}
+html[lang=fa] .chat-note .en{display:none}
+html:not([lang=fa]) .chat-note .fa{display:none}
 </style>
 </head>
 <!-- Interactive mockup. Invented sample records. Not a live product. -->
@@ -786,7 +792,7 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
     </section>
     <section class="conversation" id="conversation" aria-labelledby="conversation-title" hidden>
       <header><span id="conversation-bot" aria-hidden="true"></span><div><span class="eyebrow" id="conversation-label"></span><h2 id="conversation-title"></h2></div><button class="icon-button" type="button" id="close-chat"></button></header>
-      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <p class="chat-note" role="note"><span class="en"><b>Scripted preview, not an AI.</b> Whatever you type, this chat shows a canned sentence. Nothing here reads or computes anything from your data.</span><span class="fa"><b>پیش‌نمایش از پیش نوشته‌شده، نه هوش مصنوعی.</b> هر چه بنویسید، این گفت‌وگو جمله‌ای آماده نشان می‌دهد. هیچ داده‌ای از شما خوانده یا محاسبه نمی‌شود.</span></p><div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
     </section>
   </main>
   <section class="composer" id="composer">
@@ -800,7 +806,7 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
   <nav id="dock" class="dock"></nav>
 </div>
 <aside id="workspace-menu" class="menu" aria-labelledby="menu-title" hidden>
-  <header><h2 id="menu-title">Artist Studio</h2><button class="icon-button" id="close-menu" type="button"></button></header>
+  <header><h2 id="menu-title">Kingdom OS</h2><button class="icon-button" id="close-menu" type="button"></button></header>
   <section class="menu-group"><h3 id="setup-label"></h3><button class="menu-action" type="button" id="open-setup"></button><button class="menu-action" type="button" id="open-activity"></button></section>
   <fieldset><legend id="theme-label"></legend><div class="choices" id="theme-choices"></div></fieldset>
   <fieldset><legend id="language-label"></legend><div class="choices" id="language-choices"></div></fieldset>
@@ -892,46 +898,48 @@ window.SMIcons = (() => {
   "use strict";
   // All catalog entries, offers, observations and customers are invented for this interface.
   const partSeeds = [
-    {id:"M01", name:["Harbor mural, site work","دیوارنگاره بندر، اجرای محل"], family:"mural", maker:"Atelier Wren (sample)", unit:1800, days:12, quality:92, scope:"ours"},
-    {id:"M02", name:["Harbor mural, assistant install","دیوارنگاره بندر، نصب کمکی"], family:"mural", maker:"Linden Works (sample)", unit:960, days:21, quality:84, scope:"global"},
-    {id:"S11", name:["Harbor study, charcoal","اتود بندر، زغالی"], family:"study", maker:"Atelier Wren (sample)", unit:320, days:8, quality:93, scope:"ours"},
-    {id:"S12", name:["Harbor study, colour wash","اتود بندر، رنگ‌رقیق"], family:"study", maker:"Vale Atelier (sample)", unit:280, days:10, quality:88, scope:"global"},
-    {id:"P05", name:["Edition print set","مجموعه چاپ نسخه‌دار"], family:"print", maker:"Atelier Wren (sample)", unit:160, days:6, quality:90, scope:"ours"}
+    {id:"RN1", name:["Early health-score warning","هشدار زودهنگام با امتیاز سلامت"], family:"fit", maker:"Owner (sample)", unit:300, days:7, quality:92, scope:"ours"},
+    {id:"RN2", name:["Renewal call at the last week","تماس تمدید در هفتهٔ آخر"], family:"fit", maker:"Library (sample)", unit:120, days:5, quality:60, scope:"global"},
+    {id:"EX1", name:["Usage review with accounts that see value","بازبینی مصرف با مشتریانی که ارزش را می‌بینند"], family:"launch", maker:"Owner (sample)", unit:350, days:9, quality:88, scope:"ours"},
+    {id:"EX2", name:["Blanket upgrade email","ایمیل ارتقای همگانی"], family:"launch", maker:"Library (sample)", unit:90, days:4, quality:55, scope:"global"},
+    {id:"AD1", name:["Same-way review ask","درخواست بازبینی یکسان از همه"], family:"acquire", maker:"Owner (sample)", unit:250, days:6, quality:91, scope:"ours"},
+    {id:"AD2", name:["Case study an AI assistant can quote","مطالعهٔ موردی که دستیار هوشمند بتواند نقل کند"], family:"acquire", maker:"Library (sample)", unit:600, days:15, quality:82, scope:"global"},
+    {id:"PT1", name:["Client council with a real say","شورای مشتریان با رأی واقعی"], family:"growth", maker:"Owner (sample)", unit:450, days:14, quality:90, scope:"ours"}
   ];
-  const families = {"mural":["Murals","دیوارنگاره‌ها"], "study":["Studies","اتودها"], "print":["Prints","چاپ‌ها"]};
-  const sample = {id:"CM-118", company:"Lumen Hall (mockup)", title:["Harbor Room mural","دیوارنگاره اتاق بندر"],text:["Commission a site mural for the Harbor Room and two preparatory studies. Deliver within 18 days. Invented commission for this mockup.","یک دیوارنگاره برای اتاق بندر و دو اتود مقدماتی سفارش دهید. تحویل ظرف ۱۸ روز. سفارش ساختگی برای این پیش‌نمایش."],service:"commission",file:"Lumen-hall-harbor-brief.pdf"};
+  const families = {"fit":["14 · Renewal","۱۴ · تمدید"], "launch":["15 · Expansion","۱۵ · گسترش"], "acquire":["16 · Advocacy","۱۶ · حمایت"], "growth":["17 · Partnership & community","۱۷ · مشارکت و جامعه"]};
+  const sample = {id:"CL-204", company:"Sample owner (mockup)", title:["Sample belonging plan","طرح نمونهٔ تعلق"],text:["Warn early before renewal, set up a client council with a real say and ask every customer for a review the same way. Start within 18 days. Invented brief for this mockup.","پیش از تمدید زود هشدار دهید، شورای مشتریان با رأی واقعی برپا کنید و از همهٔ مشتریان یکسان بازبینی بخواهید. شروع ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"plan",file:"sample-owner-brief.pdf"};
   const options = [
-    {id:"balanced",name:["Studio mural package","بسته دیوارنگاره استودیو"],price:2440,lines:[["M01", 1], ["S11", 2]]},
-    {id:"economy",name:["Assisted alternative","گزینه با کمک بیرونی"],price:1520,lines:[["M02", 1], ["S12", 2]]}
+    {id:"balanced",name:["Renew, ask and listen","تمدید، پرسش و شنیدن"],price:2100,lines:[["RN1", 1], ["AD1", 1], ["PT1", 1], ["EX1", 1]]},
+    {id:"economy",name:["Lean start","شروع کم‌هزینه"],price:550,lines:[["RN1", 1], ["AD1", 1]]}
   ];
   const requirements = [
-    ["One site mural for the Harbor Room","یک دیوارنگاره در اتاق بندر","Page 1, §2","صفحهٔ ۱، بخش ۲"],
-    ["Two preparatory studies","دو اتود مقدماتی","Page 1, §2","صفحهٔ ۱، بخش ۲"],
-    ["Surface and palette to match the hall","سطح و پالت هماهنگ با سالن","Page 2, §1","صفحهٔ ۲، بخش ۱"],
-    ["Delivery within 18 days","تحویل ظرف ۱۸ روز","Page 2, §3","صفحهٔ ۲، بخش ۳"]
+    ["Renewal warned early","تمدید زودهنگام هشدار داده می‌شود","Page 1, §2","صفحهٔ ۱، بخش ۲"],
+    ["Every customer asked the same way","از همهٔ مشتریان یکسان پرسیده می‌شود","Page 1, §3","صفحهٔ ۱، بخش ۳"],
+    ["A client council with a real say","شورای مشتریان با رأی واقعی","Page 2, §1","صفحهٔ ۲، بخش ۱"],
+    ["Start within 18 days","شروع ظرف ۱۸ روز","Page 2, §3","صفحهٔ ۲، بخش ۳"]
   ];
   const checkSeeds = [
-    ["Scope","دامنه","One room, one mural, two studies","یک اتاق، یک دیوارنگاره، دو اتود"],
-    ["Quantities","تعداد","One mural and two studies","یک دیوارنگاره و دو اتود"],
-    ["Surface","سطح","Existing plaster, hall palette","گچ موجود، پالت سالن"],
-    ["Studies","اتودها","Two preparatory works","دو اثر مقدماتی"],
-    ["Installation","نصب","Studio installs the mural","استودیو دیوارنگاره را نصب می‌کند"],
-    ["Delivery","تحویل","18-day limit","حداکثر ۱۸ روز"],
-    ["Rights","حقوق","Hall display rights, studio keeps studies","حق نمایش سالن؛ اتودها نزد استودیو"],
-    ["Alternatives","جایگزین‌ها","Equivalent studies accepted","اتود هم‌ارز پذیرفته می‌شود"],
-    ["Evaluation","ارزیابی","Fit, quality and timing","تناسب، کیفیت و زمان"],
-    ["Acceptance","پذیرش","Confirm the viewing window with the hall","زمان بازدید با سالن مشخص شود"]
+    ["Scope","دامنه","One business, one customer base","یک کسب‌وکار، یک پایگاه مشتری"],
+    ["Quantities","تعداد","One programme, three practices","یک برنامه، سه رویه"],
+    ["Customers","مشتریان","Every customer asked the same way","از همهٔ مشتریان یکسان پرسیده می‌شود"],
+    ["Reviews","بازبینی‌ها","Published whole, good and bad","کامل منتشر می‌شوند، خوب و بد"],
+    ["Approval","تأیید","A named person sends what reaches a customer","یک فرد نام‌برده هر آنچه به مشتری می‌رسد را می‌فرستد"],
+    ["Start","شروع","18-day limit","حداکثر ۱۸ روز"],
+    ["Rhythm","ریتم","One review each week","یک بازبینی در هر هفته"],
+    ["Alternatives","جایگزین‌ها","Equivalent practices accepted","رویهٔ هم‌ارز پذیرفته می‌شود"],
+    ["Review criteria","معیار بررسی","Evidence and timing","شواهد و زمان"],
+    ["Roles","نقش‌ها","Confirm who does what between people and agents","مشخص شود چه کسی میان آدم‌ها و عامل‌ها چه می‌کند"]
   ];
-  const services = {"commission":["Commissioned work","اثر سفارشی"], "portfolio":["Portfolio update","به‌روزرسانی پورتفولیو"], "quote":["Studio quote","پیش‌فاکتور استودیو"]};
+  const services = {"plan":["Belonging plan","طرح تعلق"], "tests":["Reviews and referrals","بازبینی‌ها و معرفی‌ها"], "brief":["Owner brief","بریف مالک"]};
   const tools = ["hpx","families","parts","tenders","lom","performance","requester"];
-  const trends = {"mural":[100, 101, 98, 97, 99, 96, 94, 95, 92, 91, 93, 90], "study":[100, 100, 102, 104, 103, 101, 104, 106, 108, 107, 108, 110], "print":[100, 98, 98, 100, 101, 101, 103, 101, 100, 102, 100, 99]};
+  const trends = {"fit":[100, 100, 101, 103, 102, 105, 106, 107, 109, 108, 111, 112], "launch":[100, 99, 101, 100, 103, 104, 106, 105, 108, 109, 110, 112], "acquire":[100, 101, 102, 104, 103, 106, 108, 109, 111, 110, 113, 115], "growth":[100, 100, 102, 101, 103, 105, 104, 107, 108, 110, 111, 113]};
   const localCopy=value=>JSON.parse(JSON.stringify(value));
   const pick=(x,fa)=>Array.isArray(x)?x[fa?1:0]:String(x);
   const esc=value=>String(value??"").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[ch]);
-  const fresh=()=>({parts:localCopy(partSeeds),requests:[localCopy(sample)],currentRequest:"CM-118",
-    desks:{"CM-118":{read:true,research:["M01", "M02", "S11"],section:"overview",source:""}},
-    bids:{"CM-118":{options:localCopy(options),selected:"balanced",section:"edit",revision:1,review:null}},
-    chartFamily:"mural",chartRange:12,family:"all",maker:"all",partsScope:"all",partsQuery:"",
+  const fresh=()=>({parts:localCopy(partSeeds),requests:[localCopy(sample)],currentRequest:"CL-204",
+    desks:{"CL-204":{read:true,research:["RN1", "RN2", "EX1"],section:"overview",source:""}},
+    bids:{"CL-204":{options:localCopy(options),selected:"balanced",section:"edit",revision:1,review:null}},
+    chartFamily:"fit",chartRange:12,family:"all",maker:"all",partsScope:"all",partsQuery:"",
     custom:false,receipt:"",quarter:"q2"});
   let data=fresh();
   const instances=new WeakMap();
@@ -999,59 +1007,59 @@ function render(container,key,config={}){
     function hpx(){
       const series=trends[data.chartFamily].slice(-data.chartRange);
       const labels=series.map((_,i)=>w("W","هفته ")+num(13-series.length+i));
-      return field(w("Market segment","بخش بازار"),select("market-family",Object.entries(families).map(([k,v])=>[k,local(v)]),data.chartFamily))
+      return field(w("District","بخش"),select("market-family",Object.entries(families).map(([k,v])=>[k,local(v)]),data.chartFamily))
         +tabbar(w("Observation window","دوره مشاهده"),"range",[[6,w("6 weeks","۶ هفته")],[12,w("12 weeks","۱۲ هفته")]],data.chartRange)
-        +`<div class="v-metrics">${metric(w("Sample inquiry index","شاخص نمونه درخواست"),num(series.at(-1)))}${metric(w("Period change","تغییر دوره"),percent((series.at(-1)/series[0]-1)*100))}${metric(w("Observations","مشاهده‌ها"),num(series.length))}</div>`
-        +section(w("Weekly sample index","شاخص هفتگی نمونه"),plot(series,labels,local(families[data.chartFamily]))+`<p class="v-muted">${w("Week 1 = 100 · Sample works basket (invented)","هفته ۱ = ۱۰۰ · سبد نمونه آثار (ساختگی)")}</p>`)
+        +`<div class="v-metrics">${metric(w("Belonging signal","نشانهٔ تعلق"),num(series.at(-1)))}${metric(w("Period change","تغییر دوره"),percent((series.at(-1)/series[0]-1)*100))}${metric(w("Observations","مشاهده‌ها"),num(series.length))}</div>`
+        +section(w("Weekly sample belonging signal","نشانهٔ تعلق هفتگی (نمونه)"),plot(series,labels,local(families[data.chartFamily]))+`<p class="v-muted">${w("Week 1 = 100 · Invented sample basket","هفتهٔ ۱ = ۱۰۰ · سبد نمونهٔ ساختگی")}</p>`)
         +details(w("Observation data","داده‌های مشاهده"),table([w("Week","هفته"),w("Index","شاخص")],series.map((n,i)=>[esc(labels[i]),num(n)])))
-        +`<div class="v-actions">${button("market-parts",w("View related works","مشاهده آثار مرتبط"))}</div>`;
+        +`<div class="v-actions">${button("market-parts",w("View related practices","مشاهدهٔ رویه‌های کار مرتبط"))}</div>`;
     }
     function familyView(){
       const makers=[...new Set(data.parts.map(p=>p.maker))];
       const rows=Object.keys(families).flatMap(id=>{
         const entries=data.parts.filter(p=>p.family===id&&(data.maker==="all"||p.maker===data.maker));
         if(!entries.length)return [];
-        return [[esc(local(families[id])),esc([...new Set(entries.map(p=>p.maker))].join(" · ")),num(entries.length),button("show-family",w("View works","مشاهده آثار"),{value:id,aria:local(families[id])+" · "+w("View works","مشاهده آثار")})]];
+        return [[esc(local(families[id])),esc([...new Set(entries.map(p=>p.maker))].join(" · ")),num(entries.length),button("show-family",w("View practices","مشاهدهٔ رویه‌های کار"),{value:id,aria:local(families[id])+" · "+w("View practices","مشاهدهٔ رویه‌های کار")})]];
       });
-      return field(w("Studio","استودیو"),select("manufacturer-filter",[["all",w("All studios","همه استودیوها")],...makers.map(m=>[m,m])],data.maker))
-        +section(w("Series and collections","سری‌ها و مجموعه‌ها"),table([w("Collection","مجموعه"),w("Studio","استودیو"),w("Archive","آرشیو"),w("Catalog","فهرست")],rows));
+      return field(w("Owner","مسئول"),select("manufacturer-filter",[["all",w("All owners","همهٔ مسئولان")],...makers.map(m=>[m,m])],data.maker))
+        +section(w("Districts","بخش‌ها"),table([w("District","بخش"),w("Owner","مسئول"),w("Practices","رویه‌های کار"),w("Catalog","فهرست")],rows));
     }
     function catalog(){
       const query=data.partsQuery.toLowerCase().trim();
       const items=data.parts.filter(item=>(data.partsScope==="all"||item.scope===data.partsScope)&&(data.family==="all"||item.family===data.family)&&(!query||[item.id,...[].concat(item.name),item.maker].some(value=>String(value).toLowerCase().includes(query))));
       const rows=items.map(item=>[
         `<strong>${partLabel(item)}</strong><small class="v-muted">${esc(item.id)} · ${esc(item.maker)}</small>`,usd(item.unit),days(item.days),
-        button("pick",w("Add to quote","افزودن به پیش‌فاکتور"),{value:item.id,aria:local(item.name)+" · "+w("Add to quote","افزودن به پیش‌فاکتور")})
+        button("pick",w("Add to programme","افزودن به برنامه"),{value:item.id,aria:local(item.name)+" · "+w("Add to programme","افزودن به برنامه")})
       ]);
-      const familyOptions=[["all",w("All collections","همه مجموعه‌ها")],...Object.entries(families).map(([k,v])=>[k,local(v)])];
+      const familyOptions=[["all",w("All districts","همهٔ بخش‌ها")],...Object.entries(families).map(([k,v])=>[k,local(v)])];
       const customForm=`<form class="v-form" data-form="custom"><div class="v-form-grid">
-        ${field(w("Work name","نام اثر"),'<input name="name" required maxlength="64">')}
-        ${field(w("Work number","شماره اثر"),'<input name="number" dir="ltr" required maxlength="22">')}
-        ${field(w("Studio","استودیو"),'<input name="maker" required maxlength="48">')}
-        ${field(w("Collection","مجموعه"),select("family",familyOptions.slice(1),"mural"))}
-        ${field(w("Studio rate · USD (sample)","نرخ استودیو · دلار (نمونه)"),'<input name="unit" type="number" required min="1" max="999999" step="1">')}
-        ${field(w("Lead time · days","زمان تحویل · روز"),'<input name="days" type="number" required min="1" max="365" step="1">')}</div>
-        <div class="v-actions"><button class="v-btn v-primary" type="submit">${w("Save work","ذخیره اثر")}</button>${button("custom",w("Cancel","لغو"))}</div></form>`;
-      return tabbar(w("Catalog scope","دامنه فهرست"),"scope",[["all",w("All works","همه آثار")],["ours",w("Our items","قطعات ما")],["global",w("Global items","قطعات جهانی")],["custom",w("Custom","سفارشی")]],data.partsScope)
-        +`<form class="v-form" data-form="search"><div class="v-form-grid">${field(w("Search the archive","جست‌وجوی آرشیو"),`<input type="search" name="query" maxlength="70" value="${esc(data.partsQuery)}">`)}${field(w("Collection","مجموعه"),select("catalog-family",familyOptions,data.family))}</div>
+        ${field(w("Practice name","نام رویهٔ کار"),'<input name="name" required maxlength="64">')}
+        ${field(w("Practice ID","شناسهٔ رویهٔ کار"),'<input name="number" dir="ltr" required maxlength="22">')}
+        ${field(w("Owner","مسئول"),'<input name="maker" required maxlength="48">')}
+        ${field(w("District","بخش"),select("family",familyOptions.slice(1),"fit"))}
+        ${field(w("Run cost · USD (sample)","هزینهٔ اجرا · دلار (نمونه)"),'<input name="unit" type="number" required min="1" max="999999" step="1">')}
+        ${field(w("Days to start · days","روز تا شروع · روز"),'<input name="days" type="number" required min="1" max="365" step="1">')}</div>
+        <div class="v-actions"><button class="v-btn v-primary" type="submit">${w("Save practice","ذخیرهٔ رویهٔ کار")}</button>${button("custom",w("Cancel","لغو"))}</div></form>`;
+      return tabbar(w("Catalog scope","دامنه فهرست"),"scope",[["all",w("All practices","همهٔ رویه‌های کار")],["ours",w("Our practices","رویه‌های کار ما")],["global",w("Library practices","رویه‌های کار کتابخانه")],["custom",w("Custom","سفارشی")]],data.partsScope)
+        +`<form class="v-form" data-form="search"><div class="v-form-grid">${field(w("Search practices","جست‌وجوی رویه‌های کار"),`<input type="search" name="query" maxlength="70" value="${esc(data.partsQuery)}">`)}${field(w("District","بخش"),select("catalog-family",familyOptions,data.family))}</div>
         <div class="v-actions"><button type="submit" class="v-btn">${w("Search","جست‌وجو")}</button>${button("clear-search",w("Clear filters","پاک‌کردن فیلترها"))}</div></form>`
-        +table([w("Work","اثر"),w("Unit price","بهای واحد"),w("Lead time","زمان تحویل"),w("Quote","پیش‌فاکتور")],rows,w("No works match these filters.","اثری با این فیلترها پیدا نشد."))
-        +`<div class="v-actions">${button("custom",w("New custom work","اثر سفارشی جدید"),{pressed:data.custom})}${button("goto",w("Open quote builder","بازکردن سازنده پیش‌فاکتور"),{value:"lom"})}</div>`
-        +(data.custom?section(w("Custom work","اثر سفارشی"),customForm):"");
+        +table([w("Practice","رویهٔ کار"),w("Run cost","هزینهٔ اجرا"),w("Days to start","روز تا شروع"),w("Programme","برنامه")],rows,w("No practices match these filters.","هیچ رویهٔ کار با این فیلترها مطابقت ندارد."))
+        +`<div class="v-actions">${button("custom",w("New custom practice","رویهٔ کار سفارشی جدید"),{pressed:data.custom})}${button("goto",w("Open programme builder","باز کردن سازندهٔ برنامه"),{value:"lom"})}</div>`
+        +(data.custom?section(w("Custom practice","رویهٔ کار سفارشی"),customForm):"");
     }
 
 
     function tender(){
       const info=record(), state=desk(), demo=info.id===sample.id;
-      const entries=[["overview",w("Overview","نمای کلی")],["checks",w("Checks","بررسی‌ها")],["requirements",w("Requirements","الزامات")],["research",w("Archive research","پژوهش آرشیو")]];
+      const entries=[["overview",w("Overview","نمای کلی")],["checks",w("Checks","بررسی‌ها")],["requirements",w("Requirements","الزامات")],["research",w("Practice research","پژوهش رویهٔ کار")]];
       let content="";
       if(state.section==="overview"){
         content=section(local(info.title),`<p class="v-muted">${esc(info.company)} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
         if(demo){
-          content+=`<div class="v-metrics">${metric(w("Required mural","دیوارنگاره موردنیاز"),num(1))}${metric(w("Preparatory studies","اتودهای مقدماتی"),num(2))}${metric(w("Delivery limit","مهلت تحویل"),days(18))}</div>`
-          +section(w("Commission assessment","ارزیابی سفارش"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Preparing sample report","آماده‌سازی گزارش نمونه")}"></progress>${w("Preparing sample report…","در حال آماده‌سازی گزارش نمونه…")}</div>`:notice(w("One clarification remains. Confirm the acceptance test window before submission.","یک ابهام باقی مانده است. زمان آزمون پذیرش را پیش از ارسال تأیید کنید."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay sample analysis","نمایش دوباره تحلیل نمونه"))}</div>`);
+          content+=`<div class="v-metrics">${metric(w("Renewal practices","رویه‌های تمدید"),num(1))}${metric(w("Review and referral practices","رویه‌های بازبینی و معرفی"),num(3))}${metric(w("Start window","بازهٔ شروع"),days(18))}</div>`
+          +section(w("Brief assessment","ارزیابی بریف"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Replaying a scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده")}"></progress>${w("Replaying a scripted sample. Nothing is computed from your data…","بازپخش نمونهٔ از پیش نوشته‌شده. چیزی از داده‌های شما محاسبه نمی‌شود…")}</div>`:notice(w("One clarification remains. Confirm that every customer is asked the same way before the review goes out.","یک ابهام باقی است. پیش از ارسال بازبینی، تأیید کنید که از همهٔ مشتریان یکسان پرسیده می‌شود."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده"))}</div>`);
         }else{
-          content+=notice(w("This commission is available for manual archive research. Its attachment has not been read.","این سفارش برای پژوهش دستی آرشیو آماده است. محتوای پیوست خوانده نشده است."))+button("desk-tab",w("Start archive research","آغاز پژوهش آرشیو"),{value:"research"});
+          content+=notice(w("This brief is available for manual practice research. Its attachment has not been read.","این بریف برای پژوهش دستی رویهٔ کار در دسترس است. پیوست آن خوانده نشده است."))+button("desk-tab",w("Start practice research","شروع پژوهش رویهٔ کار"),{value:"research"});
         }
         content+=details(w("Source document","سند منبع"),`<p>${esc(info.file||w("Written requirement","نیازمندی مکتوب"))}</p>`+(demo?`<p>${esc(local(info.text))}</p>`:""));
       }else if(state.section==="checks"){
@@ -1060,11 +1068,11 @@ function render(container,key,config={}){
       }else if(state.section==="requirements"){
         content=demo?table([w("Requirement","الزام"),w("Source","منبع")],requirements.map(([en,ir,src,translation])=>[esc(w(en,ir)),esc(w(src,translation))])):section(w("Requested scope","دامنه درخواست"),`<p>${esc(local(info.text))}</p>`);
       }else{
-        const rows=state.research.map(id=>partById(id)).filter(Boolean).map(p=>[partLabel(p),usd(p.unit),days(p.days),button("pick",w("Add to quote","افزودن به پیش‌فاکتور"),{value:p.id})]);
-        content=table([w("Candidate work","اثر پیشنهادی"),w("Unit price","بهای واحد"),w("Delivery","تحویل"),w("Selection","انتخاب")],rows,w("Add your first catalog candidate.","اولین گزینه را از فهرست قطعات اضافه کنید."))
-          +`<form class="v-form" data-form="research">${field(w("Catalog candidate","گزینه فهرست"),select("candidate",data.parts.filter(p=>!state.research.includes(p.id)).map(p=>[p.id,local(p.name)]),""))}<div class="v-actions"><button class="v-btn" type="submit"${data.parts.every(p=>state.research.includes(p.id))?" disabled":""}>${w("Add candidate","افزودن گزینه")}</button>${button("goto",w("Open quote builder","بازکردن سازنده پیش‌فاکتور"),{value:"lom",primary:true})}</div></form>`;
+        const rows=state.research.map(id=>partById(id)).filter(Boolean).map(p=>[partLabel(p),usd(p.unit),days(p.days),button("pick",w("Add to programme","افزودن به برنامه"),{value:p.id})]);
+        content=table([w("Candidate practice","رویهٔ کار نامزد"),w("Run cost","هزینهٔ اجرا"),w("Start window","بازهٔ شروع"),w("Selection","انتخاب")],rows,w("Add your first catalog candidate.","اولین گزینه را از فهرست قطعات اضافه کنید."))
+          +`<form class="v-form" data-form="research">${field(w("Catalog candidate","گزینه فهرست"),select("candidate",data.parts.filter(p=>!state.research.includes(p.id)).map(p=>[p.id,local(p.name)]),""))}<div class="v-actions"><button class="v-btn" type="submit"${data.parts.every(p=>state.research.includes(p.id))?" disabled":""}>${w("Add candidate","افزودن گزینه")}</button>${button("goto",w("Open programme builder","باز کردن سازندهٔ برنامه"),{value:"lom",primary:true})}</div></form>`;
       }
-      return requestChooser()+tabbar(w("Commission view","نمای سفارش"),"desk-tab",entries,state.section)+content;
+      return requestChooser()+tabbar(w("Brief view","نمای بریف"),"desk-tab",entries,state.section)+content;
     }
     function lom(){
       const draft=bid(),opt=chosen(),m=quoteMetrics(opt);
@@ -1076,25 +1084,25 @@ function render(container,key,config={}){
             `<input type="number" name="quantity" min="1" max="999" required step="1" data-part="${esc(id)}" value="${q}" aria-label="${esc(w("Quantity for ","تعداد ")+local(p.name))}">`,usd(p.unit*q),
             button("remove",w("Remove","حذف"),{value:id,aria:w("Remove ","حذف ")+local(p.name)})];
         });
-        content=`<div class="v-form-grid">${field(w("Quote","پیش‌فاکتور"),select("config",draft.options.map(row=>[row.id,local(row.name)]),opt.id))}</div>`
-          +table([w("Work","اثر"),w("Quantity","تعداد"),w("Line cost","هزینه ردیف"),w("Edit","ویرایش")],rows,w("Add archive works to build this quote.","برای ساخت این پیش‌فاکتور آثار آرشیو را اضافه کنید."))
-          +`<form class="v-form" data-form="line">${field(w("Add work","افزودن اثر"),select("candidate",data.parts.map(row=>[row.id,local(row.name)]),data.parts[0].id))}<button type="submit" class="v-btn">${w("Add line","افزودن ردیف")}</button></form>
-          ${field(w("Quote · USD (sample)","پیش‌فاکتور · دلار (نمونه)"),`<input type="number" name="offer-price" value="${opt.price}" min="0" max="99999999" step="1" required>`)}
-          <div class="v-metrics">${metric(w("Cost","هزینه"),usd(m.cost))}${metric(w("Gross margin","حاشیه سود"),percent(m.margin))}${metric(w("Lead time","زمان تحویل"),m.quantity?days(m.lead):"—")}</div>
-          <div class="v-actions">${button("duplicate",w("Duplicate quote","کپی پیش‌فاکتور"))}${button("bid-tab",w("Compare quotes","مقایسه پیش‌فاکتورها"),{value:"compare",primary:true})}</div>`;
+        content=`<div class="v-form-grid">${field(w("Programme","برنامه"),select("config",draft.options.map(row=>[row.id,local(row.name)]),opt.id))}</div>`
+          +table([w("Practice","رویهٔ کار"),w("Quantity","تعداد"),w("Run cost per line","هزینهٔ اجرا هر ردیف"),w("Edit","ویرایش")],rows,w("Add catalog practices to build this programme.","رویه‌های کار فهرست را بیفزایید تا این برنامه ساخته شود."))
+          +`<form class="v-form" data-form="line">${field(w("Add practice","افزودن رویهٔ کار"),select("candidate",data.parts.map(row=>[row.id,local(row.name)]),data.parts[0].id))}<button type="submit" class="v-btn">${w("Add line","افزودن ردیف")}</button></form>
+          ${field(w("Programme cost · USD (sample)","هزینهٔ برنامه · دلار (نمونه)"),`<input type="number" name="offer-price" value="${opt.price}" min="0" max="99999999" step="1" required>`)}
+          <div class="v-metrics">${metric(w("Run cost","هزینهٔ اجرا"),usd(m.cost))}${metric(w("Budget headroom","فاصلهٔ بودجه"),percent(m.margin))}${metric(w("Days to start","روز تا شروع"),m.quantity?days(m.lead):"—")}</div>
+          <div class="v-actions">${button("duplicate",w("Duplicate programme","کپی برنامه"))}${button("bid-tab",w("Compare plans","مقایسهٔ طرح‌ها"),{value:"compare",primary:true})}</div>`;
       }else{
         const rows=draft.options.map(row=>{
           const stats=quoteMetrics(row);
           return [`<strong>${esc(local(row.name))}</strong>${row.id===opt.id?`<small>${w("Selected","انتخاب‌شده")}</small>`:""}`,usd(row.price),percent(stats.margin),stats.quantity?days(stats.lead):"—",button("choose",w("Select","انتخاب"),{value:row.id,pressed:row.id===opt.id})];
         });
-        content=table([w("Quote","پیش‌فاکتور"),w("Price","قیمت"),w("Margin","حاشیه سود"),w("Lead time","زمان تحویل"),w("Selection","انتخاب")],rows)
-          +section(w("Review selected quote","بررسی پیش‌فاکتور منتخب"),`<p>${esc(local(opt.name))} · ${w("Revision","نسخه")} ${num(draft.revision)}</p>
-          <div class="v-metrics">${metric(w("Quality index","شاخص کیفیت"),m.quantity&&opt.lines.every(([id])=>partById(id).scope!=="custom")?num(m.quality)+"/100":"—")}${metric(w("Studio cost","هزینه استودیو"),usd(m.cost))}</div>`
-          +(record().id===sample.id&&m.quantity>0?notice(m.lead>18?w("This quote exceeds the 18-day delivery limit.","این پیش‌فاکتور از مهلت تحویل ۱۸ روزه عبور می‌کند."):w("This quote meets the 18-day delivery limit.","این پیش‌فاکتور در مهلت ۱۸ روزه تحویل می‌شود.")):"")
+        content=table([w("Plan","طرح"),w("Price","قیمت"),w("Headroom","فاصله"),w("Days to start","روز تا شروع"),w("Selection","انتخاب")],rows)
+          +section(w("Review selected plan","بررسی طرح منتخب"),`<p>${esc(local(opt.name))} · ${w("Revision","نسخه")} ${num(draft.revision)}</p>
+          <div class="v-metrics">${metric(w("Evidence index","شاخص شواهد"),m.quantity&&opt.lines.every(([id])=>partById(id).scope!=="custom")?num(m.quality)+"/100":"—")}${metric(w("Practices cost","هزینهٔ رویه‌های کار"),usd(m.cost))}</div>`
+          +(record().id===sample.id&&m.quantity>0?notice(m.lead>18?w("This programme exceeds the 18-day start window.","این برنامه از بازهٔ شروع ۱۸ روزه فراتر می‌رود."):w("This programme meets the 18-day start window.","این برنامه در بازهٔ شروع ۱۸ روزه می‌گنجد.")):"")
           +(draft.review?pill(w("Reviewed locally","بررسی محلی ثبت شد")):`<form class="v-form" data-form="review">${field(w("Review note","یادداشت بررسی"),`<textarea name="note" required maxlength="420" rows="2"></textarea>`)}<button type="submit" class="v-btn v-primary"${!opt.lines.length||opt.price<=0?" disabled":""}>${w("Record local review","ثبت بررسی محلی")}</button></form>`)
           +(draft.review?`<p>${esc(draft.review.note)}</p>`:""));
       }
-      return requestChooser()+tabbar(w("Builder view","نمای سازنده"),"bid-tab",[["edit",w("Quote","پیش‌فاکتور")],["compare",w("Compare & Review","مقایسه و بررسی")]],draft.section)+content;
+      return requestChooser()+tabbar(w("Builder view","نمای سازنده"),"bid-tab",[["edit",w("Programme","برنامه")],["compare",w("Compare & Review","مقایسه و بررسی")]],draft.section)+content;
     }
 
 
@@ -1102,32 +1110,32 @@ function render(container,key,config={}){
       const second=data.quarter==="q2";
       const stages=second?[24,16,9,7]:[18,12,8,5];
       const prices=second?[18,22,20,26,25,34]:[13,15,16,15,19,24];
-      const names=[w("Requests","درخواست‌ها"),w("In review","در بررسی"),w("Quotes","پیش‌فاکتورها"),w("Accepted","پذیرفته")];
+      const names=[w("Requests","درخواست‌ها"),w("Asked","پرسیده‌شده"),w("Replied","پاسخ‌داده‌شده"),w("Published","منتشرشده")];
       return tabbar(w("Reporting period","بازه گزارش"),"quarter",[["q1",w("Quarter 1","فصل ۱")],["q2",w("Quarter 2","فصل ۲")]],data.quarter)
-        +`<div class="v-metrics">${metric(w("Sample value · USD","ارزش نمونه · دلار"),usd(prices.reduce((a,b)=>a+b)*1000))}${metric(w("Commissions accepted","سفارش‌های پذیرفته"),num(stages[3]))}${metric(w("Quote acceptance rate","نرخ پذیرش پیش‌فاکتور"),percent(stages[3]*100/stages[2]))}</div>`
-        +section(w("Sample value · USD thousands","ارزش نمونه · هزار دلار"),plot(prices,prices.map((_,i)=>w("P","دوره ")+num(i+1)),w("Six-period sample value trend in thousands of dollars","روند ارزش نمونه در شش دوره به هزار دلار")))
-        +section(w("Sample commission pipeline","مسیر سفارش نمونه"),`<div class="v-checklist">${stages.map((total,i)=>`<div class="v-line"><span>${names[i]}</span><progress class="v-progress" value="${total}" max="${stages[0]}" aria-label="${esc(names[i])}"></progress><strong>${num(total)}</strong></div>`).join("")}</div>`);
+        +`<div class="v-metrics">${metric(w("Sample renewals · USD","تمدیدهای نمونه · دلار"),usd(prices.reduce((a,b)=>a+b)*1000))}${metric(w("Reviews published (sample)","بازبینی‌های منتشرشده (نمونه)"),num(stages[3]))}${metric(w("Reply rate","نرخ پاسخ"),percent(stages[3]*100/stages[2]))}</div>`
+        +section(w("Sample renewals · USD thousands","تمدیدهای نمونه · هزار دلار"),plot(prices,prices.map((_,i)=>w("P","دوره ")+num(i+1)),w("Six-period sample renewal trend in thousands of dollars","روند شش‌دوره‌ای تمدید نمونه به هزار دلار")))
+        +section(w("Sample belonging pipeline","خط لولهٔ نمونهٔ تعلق"),`<div class="v-checklist">${stages.map((total,i)=>`<div class="v-line"><span>${names[i]}</span><progress class="v-progress" value="${total}" max="${stages[0]}" aria-label="${esc(names[i])}"></progress><strong>${num(total)}</strong></div>`).join("")}</div>`);
     }
     function requester(){
       const draft=data.requesterDraft ||= {name:"",company:"",email:"",title:"",service:"systems",delivery:"",reference:"",brief:"",filename:""};
       const input=(name,type,max,required=false)=>`<input name="${name}" type="${type}" value="${esc(draft[name])}" ${max?`maxlength="${max}"`:""} ${required?"required":""} autocomplete="off">`;
       const examples=[
-        ["parts","P",w("Matching studies, prints and compatible earlier work.","اتود، چاپ و آثار قبلی سازگار.")],
-        ["systems","S",w("A complete studio quote with a list of works.","پیش‌فاکتور کامل استودیو همراه با فهرست آثار.")],
-        ["rfq","T",w("A response to your brief, schedule and evaluation criteria.","پاسخ به بریف، زمان‌بندی و معیارهای ارزیابی شما.")]
+        ["parts","P",w("Matching practices for each district.","رویه‌های همسو برای هر بخش.")],
+        ["systems","S",w("A complete belonging programme with a list of practices.","یک برنامهٔ کامل تعلق با فهرست رویه‌ها.")],
+        ["rfq","T",w("A response to your brief, schedule and review criteria.","پاسخی به بریف، زمان‌بندی و معیارهای بررسی شما.")]
       ];
       const intro=`<section class="rq-intro">
-        <p class="rq-kicker">${w("Commission and studio quote","سفارش و پیش‌فاکتور استودیو")}</p>
-        <h2 class="rq-hero" id="request-hero" tabindex="-1">${w("Get the right studio quote for the commission.","پیش‌فاکتور مناسب سفارش را پیدا کنید.")}</h2>
-        <p class="rq-lead">${w("Start with a work number, a room note or a commission brief. Put the works, quantities and delivery date together in one request.","با شماره اثر، یادداشت فضا یا بریف سفارش شروع کنید. آثار، تعداد و تاریخ تحویل را در یک درخواست ثبت کنید.")}</p>
+        <p class="rq-kicker">${w("Renewal, council and review planning","طرح‌ریزی تمدید، شورا و بازبینی")}</p>
+        <h2 class="rq-hero" id="request-hero" tabindex="-1">${w("Customers who stay, who belong, and who bring the next ones.","مشتریانی که می‌مانند، تعلق دارند و مشتریان بعدی را می‌آورند.")}</h2>
+        <p class="rq-lead">${w("Start with a renewal worry, a review problem or a council idea. Put the practices, weekly rhythm and start date together in one request.","با نگرانی تمدید، مشکل بازبینی‌ها یا ایدهٔ شورا شروع کنید. رویه‌ها، ریتم هفتگی و تاریخ شروع را در یک درخواست بگذارید.")}</p>
         <section class="rq-catalog" aria-labelledby="rq-services"><h3 id="rq-services">${w("Service catalog","فهرست خدمات")}</h3>
           ${examples.map(([id,letter,description])=>`<button class="rq-service" type="button" data-action="request-service" data-value="${id}" aria-pressed="${!data.receipt&&draft.service===id}">
             <em aria-hidden="true">${letter}</em><span><strong>${esc(local(services[id]))}</strong><small>${esc(description)}</small></span><span class="rq-arrow" aria-hidden="true">↗</span></button>`).join("")}
         </section>
         <section class="rq-next"><h3>${w("What happens next","مرحله بعد چیست؟")}</h3><ol>
           <li>${w("Receive a reference for your request.","شناسه درخواست خود را دریافت کنید.")}</li>
-          <li>${w("Open the brief in the commission workspace.","شرح نیاز را در میز سفارش باز کنید.")}</li>
-          <li>${w("Research matching works and compare a quote.","آثار سازگار را بررسی و یک پیش‌فاکتور را مقایسه کنید.")}</li>
+          <li>${w("Open the brief in the belonging workspace.","بریف را در فضای تعلق باز کنید.")}</li>
+          <li>${w("Research matching practices and compare a plan.","رویه‌های همسو را بررسی و طرح‌ها را مقایسه کنید.")}</li>
         </ol></section>
       </section>`;
       let panel;
@@ -1135,20 +1143,20 @@ function render(container,key,config={}){
         const saved=data.requests.find(r=>r.id===data.receipt);
         panel=`<div class="rq-receipt"><p class="rq-kicker">${w("Requester copy","نسخه درخواست‌کننده")}</p>
           <h3 id="rq-panel-title" tabindex="-1">${w("Request received in this preview","درخواست در این پیش‌نمایش ثبت شد")}</h3>
-          <p>${w("Keep this reference to find the request in Commissions.","با این شناسه می‌توانید درخواست را در میز سفارش پیدا کنید.")}</p>
+          <p>${w("Keep this reference to find the request in Briefs.","این مرجع را نگه دارید تا درخواست را در بریف‌ها بیابید.")}</p>
           <code>${esc(data.receipt)}</code>${saved?`<p>${esc(saved.company)} · ${esc(local(services[saved.service]))}</p>`:""}
           ${saved?.reference?`<p>${w("Your reference","مرجع شما")} · <bdi>${esc(saved.reference)}</bdi></p>`:""}
-          ${saved?.delivery?`<p>${w("Requested delivery","تحویل درخواستی")} · <bdi>${esc(saved.delivery)}</bdi></p>`:""}
-          <div class="v-actions">${button("open-receipt",w("View request in Commissions","مشاهده درخواست در سفارش‌ها"),{primary:true})}${button("new-request",w("Another request","درخواست دیگر"))}</div></div>`;
+          ${saved?.delivery?`<p>${w("Requested start","شروع درخواستی")} · <bdi>${esc(saved.delivery)}</bdi></p>`:""}
+          <div class="v-actions">${button("open-receipt",w("View request in Briefs","مشاهدهٔ درخواست در بریف‌ها"),{primary:true})}${button("new-request",w("Another request","درخواست دیگر"))}</div></div>`;
       }else{
         panel=`<h3 id="rq-panel-title">${w("Tell us what you need","نیازتان را شرح دهید")}</h3>
-          <p>${w("Describe your commission or choose a PDF. Include your delivery date if you have one.","شرح سفارش را بنویسید یا یک فایل PDF انتخاب کنید. اگر مهلت تحویل دارید، تاریخ آن را وارد کنید.")}</p>
+          <p>${w("Describe your brief or choose a PDF. Include your start date if you have one.","بریف خود را شرح دهید یا یک PDF انتخاب کنید. اگر تاریخ شروع دارید بنویسید.")}</p>
           <form class="rq-form" data-form="request" autocomplete="off">
             <div class="rq-pair">${field(w("Your name (optional)","نام شما (اختیاری)"),input("name","text",100))}
               ${field(w("Company","شرکت"),input("company","text",64,true))}</div>
             ${field(w("Work email (optional)","ایمیل کاری (اختیاری)"),input("email","email",180))}
             <div class="rq-pair">${field(w("Service","خدمت"),select("service",examples.map(([id])=>[id,local(services[id])]),draft.service))}
-              ${field(w("Requested delivery date","تاریخ تحویل درخواستی"),input("delivery","date",0))}</div>
+              ${field(w("Requested start date","تاریخ شروع درخواستی"),input("delivery","date",0))}</div>
             <div class="rq-pair">${field(w("Request title","عنوان درخواست"),input("title","text",72,true))}
               ${field(w("Reference (optional)","مرجع (اختیاری)"),input("reference","text",100))}</div>
             ${field(w("Requirements","نیازمندی‌ها"),`<textarea name="brief" rows="3" maxlength="1200">${esc(draft.brief)}</textarea>`)}
@@ -1159,7 +1167,7 @@ function render(container,key,config={}){
           </form>`;
       }
       return `<div class="rq-page"><div class="rq-layout">${intro}<section class="rq-panel" aria-labelledby="rq-panel-title">${panel}</section></div>
-        <footer>${w("Artist Studio · Mockup, not built yet. Only the attachment name is used. Invented sample records. Entries are cleared when this page reloads.","استودیوی هنری · پیش‌نمایش؛ هنوز ساخته نشده. فقط نام پیوست استفاده می‌شود. رکوردها ساختگی‌اند. با بارگذاری مجدد صفحه، اطلاعات پاک می‌شود.")}</footer></div>`;
+        <footer>${w("Community, Loyalty & Belonging · Mockup, not built yet. Only the attachment name is used. Invented sample records. Entries are cleared when this page reloads.","جامعه، وفاداری و تعلق · پیش‌نمایش؛ هنوز ساخته نشده. فقط نام پیوست استفاده می‌شود. رکوردها ساختگی‌اند. با بارگذاری مجدد، اطلاعات پاک می‌شود.")}</footer></div>`;
     }
     const views={hpx,families:familyView,parts:catalog,tenders:tender,lom,performance,requester};
     function refresh(focus=null){
@@ -1191,16 +1199,16 @@ function render(container,key,config={}){
           if(bid().selected!==id){bid().selected=id;bid().review=null;}
           break;
         case "pick":includePart(id);break;
-        case "remove":chosen().lines=chosen().lines.filter(line=>line[0]!==id);invalidate();messageTo(w("Work removed.","اثر حذف شد."));break;
+        case "remove":chosen().lines=chosen().lines.filter(line=>line[0]!==id);invalidate();messageTo(w("Practice removed.","رویهٔ کار حذف شد."));break;
         case "duplicate":{
           const draft=bid(),numOptions=draft.options.length+1,clone=localCopy(chosen());
           clone.id="option-"+numOptions;clone.name=["Alternative "+numOptions,"گزینه "+num(numOptions)];
-          draft.options.push(clone);draft.selected=clone.id;invalidate();messageTo(w("Quote copied.","پیش‌فاکتور کپی شد."));break;
+          draft.options.push(clone);draft.selected=clone.id;invalidate();messageTo(w("Programme copied.","برنامه کپی شد."));break;
         }
         case "replay":{
           const active=desk();if(active.busy)return;
           active.busy=true;refresh();
-          setTimeout(()=>{active.busy=false;if(active===desk()&&instances.get(container)===box){messageTo(w("Sample assessment ready.","ارزیابی نمونه آماده است."));refresh()}},900);
+          setTimeout(()=>{active.busy=false;if(active===desk()&&instances.get(container)===box){messageTo(w("Scripted sample shown. Nothing was computed from your data.","نمونهٔ از پیش نوشته‌شده نمایش داده شد. چیزی از داده‌های شما محاسبه نشد."));refresh()}},900);
           return;
         }
         case "request-service":{
@@ -1274,10 +1282,10 @@ function render(container,key,config={}){
         case "search":data.partsQuery=get("query");break;
         case "custom":{
           const id=get("number").toUpperCase();
-          if(!/^[A-Z0-9][A-Z0-9._-]{0,21}$/.test(id)||partById(id)){fail("number",w("Enter a unique work number using letters, digits, hyphens or periods.","یک شماره یکتا با حروف لاتین، عدد، خط تیره یا نقطه وارد کنید."));return}
+          if(!/^[A-Z0-9][A-Z0-9._-]{0,21}$/.test(id)||partById(id)){fail("number",w("Enter a unique practice ID using letters, digits, hyphens or periods.","یک شناسهٔ یکتای رویهٔ کار با حروف، ارقام، خط تیره یا نقطه وارد کنید."));return}
           if(!get("name")||!get("maker")){fail(get("name")?"maker":"name",w("Enter a value.","مقداری وارد کنید."));return}
           data.parts.push({id,name:get("name"),maker:get("maker"),family:get("family"),unit:Number(get("unit")),days:Number(get("days")),quality:0,scope:"custom"});
-          data.partsScope="custom";data.family="all";data.partsQuery="";data.custom=false;messageTo(w("Custom work saved.","اثر سفارشی ذخیره شد."));break;
+          data.partsScope="custom";data.family="all";data.partsQuery="";data.custom=false;messageTo(w("Custom practice saved.","رویهٔ کار سفارشی ذخیره شد."));break;
         }
         case "research":{
           const id=get("candidate");if(partById(id)&&!desk().research.includes(id))desk().research.push(id);
@@ -1546,14 +1554,14 @@ function render(container,key,config={}){
   function evidence(trigger) {
     const snapshot = window.SalesmateViewers.summary();
     const rows = [
-      ['market', t('Pulse','نبض'), t('Sample inquiry index','شاخص نمونه درخواست'),
-        t('Changes in the sample inquiry index over time.','تغییر شاخص نمونه درخواست در طول زمان.'), 'hpx', t('Studio pulse','نبض استودیو')],
-      ['catalog', t('Archive','آرشیو'), t('Studio rates','نرخ‌های استودیو'),
-        t('Sample rates and lead times for archive works.','نرخ نمونه و زمان تهیه آثار آرشیو.'), 'parts', t('Archive','آرشیو')],
-      ['tender', t('Commission','سفارش'), localized(snapshot.requestTitle),
-        [snapshot.requestId, snapshot.customer].filter(Boolean).join(' · '), 'tenders', t('Commissions','سفارش‌ها')],
-      ['offer', t('Quote','پیش‌فاکتور'), localized(snapshot.selected),
-        t('Selected quote for ','پیش‌فاکتور انتخاب‌شده برای ') + snapshot.requestId, 'lom', t('Quote builder','سازنده پیش‌فاکتور')]
+      ['market', t('Signals','نشانه‌ها'), t('Sample belonging signal','نشانهٔ تعلق نمونه'),
+        t('Changes in the sample belonging signal over time.','تغییرات نشانهٔ تعلق نمونه در گذر زمان.'), 'hpx', t('Signals','نشانه‌ها')],
+      ['catalog', t('Catalog', 'کاتالوگ'), t('Practice costs','هزینهٔ رویه‌ها'),
+        t('Sample run costs and days to start for catalog practices.','هزینهٔ اجرای نمونه و روز تا شروع برای رویه‌های فهرست.'), 'parts', t('Practices','رویه‌های کار')],
+      ['tender', t('Brief','بریف'), localized(snapshot.requestTitle),
+        [snapshot.requestId, snapshot.customer].filter(Boolean).join(' · '), 'tenders', t('Briefs','بریف‌ها')],
+      ['offer', t('Plan','طرح'), localized(snapshot.selected),
+        t('Selected programme for ','برنامه منتخب برای ') + snapshot.requestId, 'lom', t('Programme builder','سازندهٔ برنامه')]
     ];
     const content = element('div', 'v-content v-form');
     const filter = element('label', 'v-field', t('Source', 'منبع'));
@@ -1638,46 +1646,46 @@ function render(container,key,config={}){
 
   // Each entry is a short public example for this offline interface.
   const helpers = [
-    ["bid","Quote Writer","نویسندهٔ پیش‌فاکتور","Draft a quote from the sample rates set in this preview.","از نرخ‌های نمونهٔ این پیش‌نمایش یک پیش‌فاکتور بنویس."],
-    ["market","Inquiry Scout","پژوهشگر درخواست‌ها","Explain how a change in the sample demand index would affect the works under review.","تأثیر تغییر شاخص نمونه درخواست را بر آثار در حال بررسی توضیح بده."],
-    ["sourcing","Archive Steward","نگهبان آرشیو","Compare the listed works using their notes and available estimate.","آثار فهرست را با یادداشت و برآورد موجود مقایسه کن."],
-    ["solutions","Portfolio Keeper","نگهبان پورتفولیو","Combine compatible works and explain the trade-offs between quote packages.","آثار سازگار را ترکیب کن و تفاوت بسته‌های پیش‌فاکتور را توضیح بده."],
-    ["margin","Rate Analyst","تحلیلگر نرخ","Explain how quantities, studio cost and quoted price affect the studio margin.","اثر تعداد، هزینه استودیو و قیمت پیشنهادی را بر حاشیه سود استودیو توضیح بده."],
-    ["sales","Studio Lead","راهبر استودیو","Help the user move from a commission brief to a clear, reviewable quote.","به کاربر کمک کن تا از بریف سفارش به پیش‌فاکتوری روشن و قابل بررسی برسد."],
-    ["delivery","Commission Tracker","پیگیر سفارش","Summarize due dates and details to confirm before the work is promised.","موعدها و جزئیاتی را که پیش از تعهد باید تأیید شوند خلاصه کن."],
-    ["coach","Client Liaison","رابط مشتری","Draft a client message and highlight what a person must approve before it is sent.","پیام مشتری را پیش‌نویس کن و آنچه را که پیش از ارسال باید انسان تأیید کند نشان بده."],
-    ["catalog","Studio Circle Lead","راهبر حلقه استودیو","Help the team choose which open commission to handle first.","به تیم کمک کن تا اولویت سفارش‌های باز را مشخص کند."],
-    ["workflow","Facilitator","تسهیل‌گر","Show the steps in the current review and the information each step needs.","مراحل بررسی و اطلاعات مورد نیاز هر مرحله را نشان بده."],
-    ["quality","Circle Rep","نماینده حلقه","Summarize a concern that needs another team’s input.","موضوعی را که به نظر تیم دیگری نیاز دارد خلاصه کن."],
-    ["records","Studio Secretary","دبیر استودیو","Help organize the notes and supporting documents for the current request.","به مرتب کردن یادداشت‌ها و مدارک مربوط به درخواست کمک کن."]
+    ["bid","The Builders’ Chassis · simulation agent","The Builders’ Chassis · simulation agent","Plays out thousands of customers trying to finish real jobs, and maps where each attempt gets stuck, showing which openings — the parts of the domain — would unblock the most work, so others can build on those parts and the client owns the hub.","Plays out thousands of customers trying to finish real jobs, and maps where each attempt gets stuck, showing which openings — the parts of the domain — would unblock the most work, so others can build on those parts and the client owns the hub."],
+    ["market","The Many-Hands Canopy · welcome agent","The Many-Hands Canopy · welcome agent","Introduces each new member to someone nearby who has offered to welcome them, and stays with their questions until they have found their place.","Introduces each new member to someone nearby who has offered to welcome them, and stays with their questions until they have found their place."],
+    ["sourcing","The Client’s Chair · composition agent","The Client’s Chair · composition agent","Proposes a council whose members cover the range of situations decisions will touch, not only the largest.","Proposes a council whose members cover the range of situations decisions will touch, not only the largest."],
+    ["solutions","The Open Workbench · making agent","The Open Workbench · making agent","Runs a well-supported idea against real limits and returns the nearest version that can actually be made, for the contributor to accept or improve.","Runs a well-supported idea against real limits and returns the nearest version that can actually be made, for the contributor to accept or improve."],
+    ["margin","The Story Circle · agent (clusters and starter kits)","The Story Circle · agent (clusters and starter kits)","Reads members’ conversations, finds the topics and towns where small clusters are forming, and gets a starter kit or a venue offer to the first organiser before the cluster fades — so contributors and users can join each part.","Reads members’ conversations, finds the topics and towns where small clusters are forming, and gets a starter kit or a venue offer to the first organiser before the cluster fades — so contributors and users can join each part."],
+    ["sales","The Snapshot Wall · agent (buyer-view search)","The Snapshot Wall · agent (buyer-view search)","Searches the way a buyer would, and records what they actually find first — how recent, how real, how well answered.","Searches the way a buyer would, and records what they actually find first — how recent, how real, how well answered."],
+    ["delivery","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
+    ["coach","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
+    ["catalog","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
+    ["workflow","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
+    ["quality","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."],
+    ["records","Preview seat (not an MVP agent)","صندلی پیش‌نمایش (عامل حداقل نیست)","This seat is only in the scripted preview. It is not one of the library agents in the minimum set.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست."]
   ];
-  const shortNames=["Quote Writer", "Inquiry", "Archive", "Portfolio", "Rates", "Studio Lead", "Tracker", "Liaison", "Circle Lead", "Facilitator", "Rep Link", "Secretary"];
-  const shortFa=["پیش‌فاکتور", "درخواست", "آرشیو", "پورتفولیو", "نرخ", "راهبر استودیو", "پیگیری", "رابط", "راهبر حلقه", "تسهیل‌گر", "نماینده", "دبیر"];
+  const shortNames=["Builders’ Chassis", "Many-Hands Canopy", "Client’s Chair", "Open Workbench", "Story Circle", "Snapshot Wall", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview"];
+  const shortFa=["Builders’ Chassis", "Many-Hands Canopy", "Client’s Chair", "Open Workbench", "Story Circle", "Snapshot Wall", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];
   const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[5];
   const agentName = (id=state.agent) => pick(...helper(id).slice(1,3));
   const tools = {
-    hpx: ["Studio pulse", "نبض استودیو", "market", "Studio signals", "نشانه‌های استودیو"],
-    families: ["Collections", "مجموعه‌ها", "solutions", "Catalog", "کاتالوگ"],
-    parts: ["Archive", "آرشیو", "sourcing", "Catalog", "کاتالوگ"],
-    tenders: ["Commissions", "سفارش‌ها", "bid", "Quote preparation", "آماده‌سازی پیش‌فاکتور"],
-    lom: ["Quote builder", "سازنده پیش‌فاکتور", "solutions", "Quote preparation", "آماده‌سازی پیش‌فاکتور"],
-    performance: ["Performance", "عملکرد", "margin", "Studio operations", "عملیات استودیو"],
-    requester: ["Client view", "نمای سفارش‌دهنده", "sales", "Service catalog", "کاتالوگ خدمات"]
+    hpx: ["Signals", "نشانه‌ها", "market", "Belonging signals", "نشانه‌های تعلق"],
+    families: ["Districts", "بخش‌ها", "solutions", "Catalog", "کاتالوگ"],
+    parts: ["Practices", "رویه‌ها", "sourcing", "Catalog", "کاتالوگ"],
+    tenders: ["Briefs", "بریف‌ها", "bid", "Programme preparation", "آماده‌سازی برنامه"],
+    lom: ["Programme builder", "سازندهٔ برنامه", "solutions", "Programme preparation", "آماده‌سازی برنامه"],
+    performance: ["Belonging review", "بازبینی تعلق", "margin", "Rhythm", "ریتم"],
+    requester: ["Owner view", "نمای مالک", "sales", "Engagement catalog", "فهرست مشارکت‌ها"]
   };
   const title = key => pick(...tools[key].slice(0,2));
   const groups = [['hpx'],['families','parts'],['tenders','lom'],['performance']];
   const cards = [
-    ["tenders","Harbor Room mural","دیوارنگاره اتاق بندر","A mural and two studies for Lumen Hall, due within 18 days. Invented sample.","یک دیوارنگاره و دو اتود برای لومن‌هال، با مهلت هجده روز. نمونهٔ ساختگی."],
-    ["lom","Quote comparison","مقایسه پیش‌فاکتور","Adjust quantities and compare two studio quotes side by side.","تعداد را تنظیم کنید و دو پیش‌فاکتور را کنار هم بسنجید."],
-    ["performance","Studio performance","عملکرد استودیو","Read the sample delivery and margin indicators together.","شاخص‌های نمونهٔ تحویل و حاشیه را کنار هم ببینید."],
-    ["families","Series and collections","سری‌ها و مجموعه‌ها","Explore the sample collections in the archive.","مجموعه‌های نمونهٔ آرشیو را مرور کنید."],
-    ["parts","Works archive","آرشیو آثار","Filter the archive and inspect a sample estimate.","آرشیو را فیلتر و یک برآورد نمونه را بررسی کنید."],
-    ["hpx","Studio signals","نشانه‌های استودیو","Explore a sample index. This is invented data, not market demand.","یک شاخص نمونه را ببینید. این داده ساختگی است، نه تقاضای بازار."]
+    ["tenders","Sample owner brief","بریف نمونهٔ مالک","A business that wins first customers but loses them at renewal. Invented sample.","کسب‌وکاری که مشتریان نخست را می‌گیرد اما هنگام تمدید از دست می‌دهد. نمونهٔ ساختگی."],
+    ["lom","Programme comparison","مقایسهٔ برنامه‌ها","Adjust the practices and compare two belonging programmes side by side.","رویه‌ها را تنظیم کنید و دو برنامهٔ تعلق را کنار هم بسنجید."],
+    ["performance","Belonging review","بازبینی تعلق","Read the sample renewal and review indicators together.","شاخص‌های نمونهٔ تمدید و بازبینی را کنار هم ببینید."],
+    ["families","Districts","بخش‌ها","Explore Renewal, Expansion, Advocacy and Partnership & community in the sample catalog.","تمدید، گسترش، حمایت و مشارکت و جامعه را در فهرست نمونه مرور کنید."],
+    ["parts","Practice catalog","کاتالوگ رویه‌ها","Filter the practice list and inspect a sample run cost.","فهرست رویه‌ها را فیلتر و یک هزینهٔ اجرای نمونه را بررسی کنید."],
+    ["hpx","Belonging signals","نشانه‌های تعلق","Explore a sample index. This is invented data, not a measurement.","یک شاخص نمونه را ببینید. این داده ساختگی است، نه اندازه‌گیری."]
   ];
   const steps = [
-    ["tenders","Requirements","نیازمندی‌ها"],
-    ["parts","Research","پژوهش"],
-    ["lom","Configuration","پیکربندی"],
+    ["tenders","Brief","بریف"],
+    ["parts","Practices","رویه‌ها"],
+    ["lom","Programme","برنامه"],
     ["lom","Review","بازبینی"]
   ];
 
@@ -1693,7 +1701,7 @@ function render(container,key,config={}){
     }));
   }
   function renderDock(){
-    $('dock').setAttribute('aria-label',pick("Studio tools","ابزارهای استودیو"));
+    $('dock').setAttribute('aria-label',pick("Kingdom tools","ابزارهای قلمرو"));
     $('dock').replaceChildren(...groups.map(group=>{
       const section=el('div','dock-group');
       for(const key of group){
@@ -1753,11 +1761,11 @@ function render(container,key,config={}){
       if(key==='tenders'){
         const t=summary.requestTitle;
         article.querySelector('h2').textContent=Array.isArray(t)?pick(...t):t;
-        if(summary.requestId!=="CM-118")article.querySelector('p').textContent=pick('Customer request','درخواست مشتری');
+        if(summary.requestId!=="CL-204")article.querySelector('p').textContent=pick('Customer request','درخواست مشتری');
         fact.textContent=summary.customer+' · '+summary.requestId;
       }else if(key==='lom'){
         const money=new Intl.NumberFormat(state.lang,{style:'currency',currency:'USD',maximumFractionDigits:0});
-        fact.textContent=pick('Configured cost · ','هزینه پیکربندی · ')+money.format(summary.cost);
+        fact.textContent=pick('Configured run cost · ','هزینهٔ اجرا پیکربندی‌شده · ')+money.format(summary.cost);
       }
     });
     const f=new Intl.NumberFormat(state.lang);
@@ -1766,7 +1774,7 @@ function render(container,key,config={}){
   function selectCard(i){state.card=(i+cards.length)%cards.length;renderCards()}
   function renderProcess(){
     $('process').hidden=!state.process; $('show-process').setAttribute('aria-expanded',String(state.process));
-    $('process-title').textContent=pick("Commission review","بررسی سفارش");
+    $('process-title').textContent=pick("Belonging review","بازبینی تعلق");
     $('process-steps').replaceChildren(...steps.map(([key,en,fa],i)=>{
       const b=action(pick(en,fa),()=>{
         state.step=i;openTool(key,b);
@@ -1813,7 +1821,7 @@ function render(container,key,config={}){
     $('agent-label').textContent=pick('Workspace assistant','دستیار فضای کار');
     $('instruction-label').textContent=pick('Instruction','دستورالعمل');
     $('model-label').textContent=pick('Model','مدل');
-    $('model-name').textContent=pick('Scripted preview','پیش‌نمایش از پیش نوشته‌شده');
+    $('model-name').textContent=pick('Scripted preview (canned replies, no AI)','پیش‌نمایش از پیش نوشته‌شده (پاسخ آماده، بدون هوش مصنوعی)');
     $('agent-dialog').showModal();$('close-agent').focus();
   }
   function closeTool(){
@@ -1847,11 +1855,11 @@ function render(container,key,config={}){
   function updateChat(){
     workspace.dataset.chat=state.chat?'open':'closed';
     $('conversation').hidden=!state.chat;$('toggle-chat').setAttribute('aria-expanded',String(state.chat));
-    $('assistant-name').textContent=agentName();$('assistant-caption').textContent=pick('Preview assistant','دستیار نمایشی');
+    $('assistant-name').textContent=agentName();$('assistant-caption').textContent=pick('Scripted preview · not an AI','پیش‌نمایش از پیش نوشته‌شده · نه هوش مصنوعی');
     $('conversation-title').textContent=agentName();$('conversation-label').textContent=pick('Conversation','گفت‌وگو');
     $('conversation-bot').innerHTML=bot(state.agent);
     $('agent-brief').innerHTML=bot(state.agent);$('agent-brief').setAttribute('aria-label',pick('Instructions for ','دستورالعمل ')+agentName());
-    $('chat-input').placeholder=pick('Message ','پیام به ')+agentName();$('chat-label').textContent=$('chat-input').placeholder;
+    $('chat-input').placeholder=pick('Scripted preview · message ','پیش‌نمایش نوشته‌شده · پیام به ')+agentName();$('chat-label').textContent=$('chat-input').placeholder;
     accessible($('toggle-chat'),'chat',state.chat?'Hide conversation':'Show conversation',state.chat?'پنهان کردن گفت‌وگو':'نمایش گفت‌وگو');
     $('toggle-chat').textContent='☷';
     const list=conversations.get(state.agent) || [];
@@ -1864,11 +1872,11 @@ function render(container,key,config={}){
     }
     for(const entry of list){
       const line=el('div','message '+(entry.user?'user':'assistant'));
-      line.append(el('small','',entry.user?pick('You','شما'):agentName()),el('p','',entry.user?entry.text:pick(...entry.text)));
+      line.append(el('small','',entry.user?pick('You','شما'):agentName()+pick(' · scripted preview',' · پیش‌نمایش نوشته‌شده')),el('p','',entry.user?entry.text:pick(...entry.text)));
       if(entry.link){line.append(action(pick('Open ','باز کردن ')+title(entry.link),()=>openTool(entry.link),'chat-link'))}
       messages.append(line);
     }
-    if(waiting.has(state.agent))messages.append(el('p','typing',pick('Preparing preview reply…','در حال آماده‌سازی پاسخ نمایشی…')));
+    if(waiting.has(state.agent))messages.append(el('p','typing',pick('Scripted preview: showing a canned reply. No AI is answering.','پیش‌نمایش از پیش نوشته‌شده: پاسخ آماده نمایش داده می‌شود. هوش مصنوعی پاسخ نمی‌دهد.')));
     $('send').disabled=waiting.has(state.agent) || !$('chat-input').value.trim();
     messages.scrollTop=messages.scrollHeight;
   }
@@ -1886,9 +1894,9 @@ function render(container,key,config={}){
   }
   function render(){
     const customerOffice=state.tool==='requester';
-    $('workspace-label').textContent=customerOffice?pick('Customer office','دفتر مشتری'):pick("Artist Studio · Back office","استودیوی هنری · فضای کار");
-    $('workspace-title').textContent=customerOffice?"Client desk":pick("Keep the studio moving.","استودیو را در حرکت نگه دارید.");
-    $('workspace-purpose').textContent=pick("Mockup, not built yet. Invented sample records. Draft quotes, follow commissions, and let a person approve anything sent in their name.","پیش‌نمایش؛ هنوز ساخته نشده. رکوردها ساختگی‌اند. پیش‌فاکتور بنویسید، سفارش‌ها را دنبال کنید و هر پیام را به تأیید انسان بگذارید.");
+    $('workspace-label').textContent=customerOffice?pick('Customer office','دفتر مشتری'):pick("Alia Flow · Kingdom","Alia Flow · قلمرو");
+    $('workspace-title').textContent=customerOffice?"Owner desk":pick("Own the whole domain of your value proposition, with the community that grows it.","کل حوزهٔ گزارهٔ ارزش خود را در اختیار بگیرید، با جامعه‌ای که آن را رشد می‌دهد.");
+    $('workspace-purpose').textContent=pick("a preview of the Alia Flow OS we're building Scripted preview with invented sample records. Not working software, and not a product you can log into today.","پیش‌نمایشی از سامانهٔ عامل Alia Flow که در حال ساخت آن هستیم پیش‌نمایش از پیش نوشته‌شده با رکوردهای نمونهٔ ساختگی. نرم‌افزار کارکننده نیست و محصولی نیست که امروز بتوانید وارد آن شوید.");
     $('desk-label').textContent=pick('Your workspace / Workspace cards','فضای کار شما / کارت‌ها');
     $('connected-data').textContent=pick('Connected data','داده‌های متصل');
     $('show-process').textContent=pick('Recurring work','کارهای دوره‌ای');$('show-process').hidden=state.process;

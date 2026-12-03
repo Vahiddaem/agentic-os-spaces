@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <meta name="description" content="Salesmate Design System. An interactive, offline interface reference.">
 <link rel="icon" href="data:,">
-<title>SalesMate · Interface reference</title>
+<title>SalesMate · a preview of the Alia Flow OS we're building</title>
 <style id="design-system">
 /* Copyright 2021 The Urbanist Project Authors (https://github.com/coreyhu/Urbanist)
 
@@ -720,6 +720,12 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 
 
 </style>
+
+<style id="mock-honesty">
+.chat-note{margin:0;padding:6px 14px;font:500 11px/1.4 var(--sans);color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent);border-block:1px solid var(--line)}
+html[lang=fa] .chat-note .en{display:none}
+html:not([lang=fa]) .chat-note .fa{display:none}
+</style>
 </head>
 <body>
 <div class="workspace" data-view="home" data-chat="closed">
@@ -745,7 +751,7 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
     </section>
     <section class="conversation" id="conversation" aria-labelledby="conversation-title" hidden>
       <header><span id="conversation-bot" aria-hidden="true"></span><div><span class="eyebrow" id="conversation-label"></span><h2 id="conversation-title"></h2></div><button class="icon-button" type="button" id="close-chat"></button></header>
-      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <p class="chat-note" role="note"><span class="en"><b>Scripted preview, not an AI.</b> Whatever you type, this chat shows a canned sentence. Nothing here reads or computes anything from your data.</span><span class="fa"><b>پیش‌نمایش از پیش نوشته‌شده، نه هوش مصنوعی.</b> هر چه بنویسید، این گفت‌وگو جمله‌ای آماده نشان می‌دهد. هیچ داده‌ای از شما خوانده یا محاسبه نمی‌شود.</span></p><div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
     </section>
   </main>
   <section class="composer" id="composer">
@@ -1008,7 +1014,7 @@ function render(container,key,config={}){
         content=section(local(info.title),`<p class="v-muted">${esc(info.company)} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
         if(demo){
           content+=`<div class="v-metrics">${metric(w("Required switches","سوئیچ‌های موردنیاز"),num(4))}${metric(w("Optical links","لینک‌های نوری"),num(8))}${metric(w("Delivery limit","مهلت تحویل"),days(18))}</div>`
-          +section(w("Tender assessment","ارزیابی مناقصه"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Preparing sample report","آماده‌سازی گزارش نمونه")}"></progress>${w("Preparing sample report…","در حال آماده‌سازی گزارش نمونه…")}</div>`:notice(w("One clarification remains. Confirm the acceptance test window before submission.","یک ابهام باقی مانده است. زمان آزمون پذیرش را پیش از ارسال تأیید کنید."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay sample analysis","نمایش دوباره تحلیل نمونه"))}</div>`);
+          +section(w("Tender assessment","ارزیابی مناقصه"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Replaying a scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده")}"></progress>${w("Replaying a scripted sample. Nothing is computed from your data…","بازپخش نمونهٔ از پیش نوشته‌شده. چیزی از داده‌های شما محاسبه نمی‌شود…")}</div>`:notice(w("One clarification remains. Confirm the acceptance test window before submission.","یک ابهام باقی مانده است. زمان آزمون پذیرش را پیش از ارسال تأیید کنید."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده"))}</div>`);
         }else{
           content+=notice(w("This request is available for manual parts research. Its attachment has not been read.","این درخواست برای پژوهش دستی قطعات آماده است. محتوای پیوست خوانده نشده است."))+button("desk-tab",w("Start parts research","آغاز پژوهش قطعات"),{value:"research"});
         }
@@ -1159,7 +1165,7 @@ function render(container,key,config={}){
         case "replay":{
           const active=desk();if(active.busy)return;
           active.busy=true;refresh();
-          setTimeout(()=>{active.busy=false;if(active===desk()&&instances.get(container)===box){messageTo(w("Sample assessment ready.","ارزیابی نمونه آماده است."));refresh()}},900);
+          setTimeout(()=>{active.busy=false;if(active===desk()&&instances.get(container)===box){messageTo(w("Scripted sample shown. Nothing was computed from your data.","نمونهٔ از پیش نوشته‌شده نمایش داده شد. چیزی از داده‌های شما محاسبه نشد."));refresh()}},900);
           return;
         }
         case "request-service":{
@@ -1770,7 +1776,7 @@ function render(container,key,config={}){
     $('agent-label').textContent=pick('Workspace assistant','دستیار فضای کار');
     $('instruction-label').textContent=pick('Instruction','دستورالعمل');
     $('model-label').textContent=pick('Model','مدل');
-    $('model-name').textContent=pick('Scripted preview','پیش‌نمایش از پیش نوشته‌شده');
+    $('model-name').textContent=pick('Scripted preview (canned replies, no AI)','پیش‌نمایش از پیش نوشته‌شده (پاسخ آماده، بدون هوش مصنوعی)');
     $('agent-dialog').showModal();$('close-agent').focus();
   }
   function closeTool(){
@@ -1804,11 +1810,11 @@ function render(container,key,config={}){
   function updateChat(){
     workspace.dataset.chat=state.chat?'open':'closed';
     $('conversation').hidden=!state.chat;$('toggle-chat').setAttribute('aria-expanded',String(state.chat));
-    $('assistant-name').textContent=agentName();$('assistant-caption').textContent=pick('Preview assistant','دستیار نمایشی');
+    $('assistant-name').textContent=agentName();$('assistant-caption').textContent=pick('Scripted preview · not an AI','پیش‌نمایش از پیش نوشته‌شده · نه هوش مصنوعی');
     $('conversation-title').textContent=agentName();$('conversation-label').textContent=pick('Conversation','گفت‌وگو');
     $('conversation-bot').innerHTML=bot(state.agent);
     $('agent-brief').innerHTML=bot(state.agent);$('agent-brief').setAttribute('aria-label',pick('Instructions for ','دستورالعمل ')+agentName());
-    $('chat-input').placeholder=pick('Message ','پیام به ')+agentName();$('chat-label').textContent=$('chat-input').placeholder;
+    $('chat-input').placeholder=pick('Scripted preview · message ','پیش‌نمایش نوشته‌شده · پیام به ')+agentName();$('chat-label').textContent=$('chat-input').placeholder;
     accessible($('toggle-chat'),'chat',state.chat?'Hide conversation':'Show conversation',state.chat?'پنهان کردن گفت‌وگو':'نمایش گفت‌وگو');
     $('toggle-chat').textContent='☷';
     const list=conversations.get(state.agent) || [];
@@ -1821,11 +1827,11 @@ function render(container,key,config={}){
     }
     for(const entry of list){
       const line=el('div','message '+(entry.user?'user':'assistant'));
-      line.append(el('small','',entry.user?pick('You','شما'):agentName()),el('p','',entry.user?entry.text:pick(...entry.text)));
+      line.append(el('small','',entry.user?pick('You','شما'):agentName()+pick(' · scripted preview',' · پیش‌نمایش نوشته‌شده')),el('p','',entry.user?entry.text:pick(...entry.text)));
       if(entry.link){line.append(action(pick('Open ','باز کردن ')+title(entry.link),()=>openTool(entry.link),'chat-link'))}
       messages.append(line);
     }
-    if(waiting.has(state.agent))messages.append(el('p','typing',pick('Preparing preview reply…','در حال آماده‌سازی پاسخ نمایشی…')));
+    if(waiting.has(state.agent))messages.append(el('p','typing',pick('Scripted preview: showing a canned reply. No AI is answering.','پیش‌نمایش از پیش نوشته‌شده: پاسخ آماده نمایش داده می‌شود. هوش مصنوعی پاسخ نمی‌دهد.')));
     $('send').disabled=waiting.has(state.agent) || !$('chat-input').value.trim();
     messages.scrollTop=messages.scrollHeight;
   }
@@ -1845,7 +1851,7 @@ function render(container,key,config={}){
     const customerOffice=state.tool==='requester';
     $('workspace-label').textContent=customerOffice?pick('Customer office','دفتر مشتری'):pick('SalesMate · Back office','دستیار فروش · فضای کار');
     $('workspace-title').textContent=customerOffice?'SalesMate':pick('Build the offer that wins.','پیشنهاد برنده را بسازید.');
-    $('workspace-purpose').textContent=pick('Meet the tender, compete on quality and price, and deliver at the intended margin.','نیاز مناقصه را پاسخ دهید، در کیفیت و قیمت رقابت کنید و با حاشیه سود هدف تحویل دهید.');
+    $('workspace-purpose').textContent=pick("a preview of the Alia Flow OS we're building Secondary example, with invented sample records and scripted replies. Not connected to a live system.","پیش‌نمایشی از سامانهٔ عامل Alia Flow که در حال ساخت آن هستیم نمونهٔ فرعی، با رکوردهای ساختگی و پاسخ‌های از پیش نوشته‌شده. به هیچ سامانهٔ زنده‌ای وصل نیست.");
     $('desk-label').textContent=pick('Your workspace / Workspace cards','فضای کار شما / کارت‌ها');
     $('connected-data').textContent=pick('Connected data','داده‌های متصل');
     $('show-process').textContent=pick('Recurring work','کارهای دوره‌ای');$('show-process').hidden=state.process;

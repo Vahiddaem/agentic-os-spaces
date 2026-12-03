@@ -1,0 +1,25 @@
+/* ===== Landing v3 additions (Alia Flow, purpose lines, agents, mock label) ===== */
+.brand small{display:block;font:500 11px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);max-width:18em}
+.purpose-line{font:500 1.02rem/1.4 var(--sans)}
+h1 .purpose-line,h1 .h1-sub{font-weight:500}
+.os-mock{margin:0;padding:0}
+.os-mock iframe{width:100%;min-height:720px;border:0;border-radius:18px;box-shadow:inset 0 0 0 1px var(--soft);background:var(--panel)}
+.mock-label{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px;font:550 1rem/1.4 var(--sans)}
+.mock-note{margin:0 0 14px}
+.agents-mvp{display:grid;gap:14px;margin:14px 0}
+.agent-card{padding:16px 18px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);display:grid;gap:8px}
+.agent-card h3{margin:0;font:600 1.02rem/1.35 var(--sans)}
+.agent-card .card-quote{margin:0}
+.agent-card .gate{margin:0;font-size:.92rem}
+.agent-card .added{margin:0;font-size:.85rem}
+ul.prepare{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.thanks{padding:18px 20px;border-radius:16px;background:var(--panel);box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 1px var(--soft)}
+.thanks h3{margin:0 0 8px}
+.thanks p{white-space:pre-wrap;margin:0}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.kmap .eyebrow{margin-bottom:10px}
+.site-header .nav a[aria-current=page]{font-weight:650}
+@media (max-width:720px){
+  .os-mock iframe{min-height:560px}
+  .site-header .brand small{max-width:12em}
+}
