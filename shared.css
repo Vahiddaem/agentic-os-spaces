@@ -217,3 +217,144 @@ section[id]{scroll-margin-top:84px}
   .try-frame{min-height:520px}
   .try-frame iframe{height:min(70vh,640px)}
 }
+
+/* Vertical colour tonalities — tokens only; layout, type, shapes and motion stay the same. */
+:root[data-page=hub] {
+  --ink:#f2f4f6; --muted:#b3bbc4; --accent:#c5d4e0; --solid:#1a222c;
+  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(122,143,163,.35),transparent 62%),
+    radial-gradient(70vmax 70vmax at -10% 60%,rgba(20,30,45,.58),transparent 62%),
+    linear-gradient(180deg,#2a3440 0%,#1a222c 55%,#10141a 100%);
+  --panel:rgba(236,240,244,.12); --panel-2:rgba(236,240,244,.07);
+  --pan:rgba(236,240,244,.16); --pan-2:rgba(236,240,244,.10);
+  --surface:linear-gradient(145deg,rgba(236,240,244,.21),rgba(236,240,244,.08));
+  --surface-raised:linear-gradient(145deg,rgba(52,62,76,.94),rgba(18,24,32,.91));
+  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#b8c2cc),color-mix(in srgb,var(--solid) 92%,transparent));
+  --chip-surface:rgba(236,240,244,.17);
+  --silver:linear-gradient(180deg,#fbfdfc,#c9d3ce 55%,#e6ece9); --on-silver:#10141a;
+  --positive:#9bb8b0;
+  --try-stage:#eef0f3;
+}
+:root[data-page=hub][data-theme=paper] {
+  --ink:#171a1d; --muted:#4f555b; --accent:#2a333c; --solid:#f3f1ec;
+  --ground:linear-gradient(100deg,#e4e0d8 0%,#d8dbe0 40%,#cfd3d0 100%);
+  --panel:rgba(243,241,236,.88); --panel-2:rgba(232,230,224,.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(243,241,236,.92),rgba(243,241,236,.78));
+  --surface-raised:var(--panel);
+  --sheet:linear-gradient(145deg,#f6f4f0,#eceae4);
+  --chip-surface:rgba(23,26,29,.08);
+  --line:rgba(23,26,29,.28); --soft:rgba(23,26,29,.12);
+  --silver:linear-gradient(180deg,#3a434c,#2a333c); --on-silver:#f3f1ec;
+  --positive:#2a5c52;
+  --try-stage:var(--solid);
+}
+
+:root[data-page=mb] {
+  --ink:#f7f1f4; --muted:#d0b8c4; --accent:#ff9b7c; --solid:#3a1540;
+  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(200,60,140,.42),transparent 62%),
+    radial-gradient(70vmax 70vmax at -10% 60%,rgba(80,20,90,.58),transparent 62%),
+    linear-gradient(180deg,#5c1d58 0%,#3a1540 55%,#1c0a22 100%);
+  --panel:rgba(244,228,236,.13); --panel-2:rgba(244,228,236,.07);
+  --pan:rgba(244,228,236,.17); --pan-2:rgba(244,228,236,.10);
+  --surface:linear-gradient(145deg,rgba(244,228,236,.22),rgba(244,228,236,.08));
+  --surface-raised:linear-gradient(145deg,rgba(90,40,100,.94),rgba(40,12,50,.91));
+  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#d4b0c4),color-mix(in srgb,var(--solid) 92%,transparent));
+  --chip-surface:rgba(244,228,236,.17);
+  --silver:linear-gradient(180deg,#fdf6f8,#e4c9d2 55%,#f3e4ea); --on-silver:#2a1028;
+  --positive:#ff9b7c;
+  --try-stage:#f6eaf0;
+}
+:root[data-page=mb][data-theme=paper] {
+  --ink:#2a1228; --muted:#5c4454; --accent:#8b2458; --solid:#f8efe8;
+  --ground:linear-gradient(100deg,#f0b8a8 0%,#e8c0c8 40%,#d5b8d0 100%);
+  --panel:rgba(248,239,232,.88); --panel-2:rgba(239,220,214,.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(248,239,232,.92),rgba(248,239,232,.78));
+  --surface-raised:var(--panel);
+  --sheet:linear-gradient(145deg,#faf3ee,#f0e2dc);
+  --chip-surface:rgba(42,18,40,.08);
+  --line:rgba(42,18,40,.28); --soft:rgba(42,18,40,.12);
+  --silver:linear-gradient(180deg,#7a1e4e,#5a1840); --on-silver:#f8efe8;
+  --positive:#9a2e4a;
+  --try-stage:var(--solid);
+}
+
+:root[data-page=as] {
+  --ink:#f6f1e8; --muted:#d0bb9e; --accent:#f0c15a; --solid:#3b2212;
+  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(210,110,40,.40),transparent 62%),
+    radial-gradient(70vmax 70vmax at -10% 60%,rgba(90,40,16,.56),transparent 62%),
+    linear-gradient(180deg,#6a3a18 0%,#3b2212 55%,#1c110a 100%);
+  --panel:rgba(244,236,220,.13); --panel-2:rgba(244,236,220,.07);
+  --pan:rgba(244,236,220,.17); --pan-2:rgba(244,236,220,.10);
+  --surface:linear-gradient(145deg,rgba(244,236,220,.22),rgba(244,236,220,.08));
+  --surface-raised:linear-gradient(145deg,rgba(98,58,28,.94),rgba(40,20,10,.91));
+  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#d4b890),color-mix(in srgb,var(--solid) 92%,transparent));
+  --chip-surface:rgba(244,236,220,.17);
+  --silver:linear-gradient(180deg,#fbf6ea,#e2cba6 55%,#f0e4cc); --on-silver:#2a180c;
+  --positive:#f0c15a;
+  --try-stage:#f6eedf;
+}
+:root[data-page=as][data-theme=paper] {
+  --ink:#2a1a10; --muted:#5c4a38; --accent:#8f3d18; --solid:#f7f0e2;
+  --ground:linear-gradient(100deg,#ebc38a 0%,#e0b88a 40%,#e8c9a8 100%);
+  --panel:rgba(247,240,226,.88); --panel-2:rgba(236,224,200,.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(247,240,226,.92),rgba(247,240,226,.78));
+  --surface-raised:var(--panel);
+  --sheet:linear-gradient(145deg,#faf4e8,#f0e4d0);
+  --chip-surface:rgba(42,26,16,.08);
+  --line:rgba(42,26,16,.28); --soft:rgba(42,26,16,.12);
+  --silver:linear-gradient(180deg,#8f3d18,#6a2c12); --on-silver:#f7f0e2;
+  --positive:#8a5a10;
+  --try-stage:var(--solid);
+}
+
+:root[data-page=cs] {
+  --ink:#eef7f1; --muted:#a9c8b6; --accent:#c6e85a; --solid:#0f332e;
+  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(40,160,120,.38),transparent 62%),
+    radial-gradient(70vmax 70vmax at -10% 60%,rgba(10,70,55,.56),transparent 62%),
+    linear-gradient(180deg,#165a4a 0%,#0f332e 55%,#071c18 100%);
+  --panel:rgba(228,244,236,.13); --panel-2:rgba(228,244,236,.07);
+  --pan:rgba(228,244,236,.17); --pan-2:rgba(228,244,236,.10);
+  --surface:linear-gradient(145deg,rgba(228,244,236,.22),rgba(228,244,236,.08));
+  --surface-raised:linear-gradient(145deg,rgba(28,80,70,.94),rgba(10,36,32,.91));
+  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#a8d0c0),color-mix(in srgb,var(--solid) 92%,transparent));
+  --chip-surface:rgba(228,244,236,.17);
+  --silver:linear-gradient(180deg,#f4fbf6,#c5ddd0 55%,#e4f0e8); --on-silver:#08201c;
+  --positive:#c6e85a;
+  --try-stage:#e7f3ec;
+}
+:root[data-page=cs][data-theme=paper] {
+  --ink:#10241f; --muted:#3f564c; --accent:#1a5c45; --solid:#eef6ef;
+  --ground:linear-gradient(100deg,#cfe8c8 0%,#c5ddd0 40%,#d4e8c8 100%);
+  --panel:rgba(238,246,239,.88); --panel-2:rgba(220,236,224,.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(238,246,239,.92),rgba(238,246,239,.78));
+  --surface-raised:var(--panel);
+  --sheet:linear-gradient(145deg,#f3faf4,#e4f0e8);
+  --chip-surface:rgba(16,36,31,.08);
+  --line:rgba(16,36,31,.28); --soft:rgba(16,36,31,.12);
+  --silver:linear-gradient(180deg,#1a5c45,#134636); --on-silver:#eef6ef;
+  --positive:#1b6a40;
+  --try-stage:var(--solid);
+}
+
+/* Primary bot finish follows the vertical; mint already uses --accent. */
+:root[data-page=hub] .bot-blue{--head:linear-gradient(180deg,#9aaebc,#4a5a68);--eyes:#10141a}
+:root[data-page=hub][data-theme=paper] .bot-blue{--head:linear-gradient(180deg,#3a434c,#2a333c);--eyes:#f3f1ec}
+:root[data-page=mb] .bot-blue{--head:linear-gradient(180deg,#d08ab8,#7a2d6a);--eyes:#2a1028}
+:root[data-page=mb][data-theme=paper] .bot-blue{--head:linear-gradient(180deg,#8b2458,#5a1840);--eyes:#f8efe8}
+:root[data-page=as] .bot-blue{--head:linear-gradient(180deg,#e0a06a,#8a4a20);--eyes:#2a180c}
+:root[data-page=as][data-theme=paper] .bot-blue{--head:linear-gradient(180deg,#8f3d18,#6a2c12);--eyes:#f7f0e2}
+:root[data-page=cs] .bot-blue{--head:linear-gradient(180deg,#6fb8a4,#1f6a58);--eyes:#08201c}
+:root[data-page=cs][data-theme=paper] .bot-blue{--head:linear-gradient(180deg,#1a5c45,#134636);--eyes:#eef6ef}
+
+/* Hub shelf cards carry each vertical's accent. */
+:root[data-page=hub] .shelf-card[data-space=sm]{--accent:#6fe3d2}
+:root[data-page=hub][data-theme=paper] .shelf-card[data-space=sm]{--accent:#2c4729}
+:root[data-page=hub] .shelf-card[data-space=mb]{--accent:#ff9b7c}
+:root[data-page=hub][data-theme=paper] .shelf-card[data-space=mb]{--accent:#8b2458}
+:root[data-page=hub] .shelf-card[data-space=as]{--accent:#f0c15a}
+:root[data-page=hub][data-theme=paper] .shelf-card[data-space=as]{--accent:#8f3d18}
+:root[data-page=hub] .shelf-card[data-space=cs]{--accent:#c6e85a}
+:root[data-page=hub][data-theme=paper] .shelf-card[data-space=cs]{--accent:#1a5c45}
+.shelf-card[data-space]{box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 1px var(--soft)}
+.shelf-card[data-space]:hover{box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 1px var(--accent)}
+
+.try-frame{background:var(--try-stage,var(--surface))}

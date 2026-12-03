@@ -27,3 +27,7 @@ Intended host: GitHub Pages from the public repository `Vahiddaem/agentic-os-spa
 ## Themes and language
 
 Emerald glass · blue is the default; Paper is in the header. English / فارسی flips layout to RTL. Preferences stay in this browser.
+
+## Colour
+
+SalesMate keeps the original blue and mint. Marketing & Branding, Artist Studio, and the Customer Support desk each have their own Emerald and Paper palettes (tokens only — the layout is unchanged). The hub is a neutral slate; each shelf card carries that space's accent.

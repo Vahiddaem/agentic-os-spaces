@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="emerald">
+<html lang="en" dir="ltr" data-theme="emerald" data-page="as">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -719,6 +719,46 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 }
 
 
+</style>
+<style id="space-tonality">
+:root[data-page=as] {
+  --ink:#f6f1e8; --muted:#d0bb9e; --accent:#f0c15a; --solid:#3b2212;
+  --ground:radial-gradient(75vmax 62vmax at 90% 4%,rgba(210,110,40,.40),transparent 62%),
+    radial-gradient(70vmax 70vmax at -10% 60%,rgba(90,40,16,.56),transparent 62%),
+    linear-gradient(180deg,#6a3a18 0%,#3b2212 55%,#1c110a 100%);
+  --panel:rgba(244,236,220,.13); --panel-2:rgba(244,236,220,.07);
+  --pan:rgba(244,236,220,.17); --pan-2:rgba(244,236,220,.10);
+  --surface:linear-gradient(145deg,rgba(244,236,220,.22),rgba(244,236,220,.08));
+  --surface-raised:linear-gradient(145deg,rgba(98,58,28,.94),rgba(40,20,10,.91));
+  --sheet:linear-gradient(145deg,color-mix(in srgb,var(--solid) 85%,#d4b890),color-mix(in srgb,var(--solid) 92%,transparent));
+  --chip-surface:rgba(244,236,220,.17);
+  --chat-surface:linear-gradient(150deg,rgba(244,236,220,.17),rgba(244,236,220,.08));
+  --silver:linear-gradient(180deg,#fbf6ea,#e2cba6 55%,#f0e4cc); --on-silver:#2a180c;
+  --positive:#f0c15a;
+}
+:root[data-page=as][data-theme=paper] {
+  --ink:#2a1a10; --muted:#5c4a38; --accent:#8f3d18; --solid:#f7f0e2;
+  --ground:linear-gradient(100deg,#ebc38a 0%,#e0b88a 40%,#e8c9a8 100%);
+  --panel:rgba(247,240,226,.88); --panel-2:rgba(236,224,200,.68); --pan:var(--panel); --pan-2:var(--panel-2);
+  --surface:linear-gradient(145deg,rgba(247,240,226,.92),rgba(247,240,226,.78));
+  --surface-raised:var(--panel); --chat-surface:var(--solid);
+  --line:rgba(42,26,16,.28); --soft:rgba(42,26,16,.12);
+  --silver:linear-gradient(180deg,#8f3d18,#6a2c12); --on-silver:#f7f0e2;
+  --positive:#8a5a10;
+}
+:root[data-page=as][data-canvas=transparent] {
+  --ground:transparent; --stage-ink:#2a1a10; --stage-muted:#5c4a38; --stage-selected:#f3e6d0;
+  --pan:rgba(59,34,18,.96);
+  --surface:linear-gradient(145deg,rgba(98,58,28,.96),rgba(40,20,10,.95));
+  --chip-surface:#5a3418; --pan-2:rgba(70,40,18,.88);
+  --chat-surface:linear-gradient(145deg,#5a3418,#3b2212);
+  color-scheme:light;
+}
+:root[data-page=as][data-canvas=transparent][data-theme=paper] {
+  --stage-ink:#2a1a10; --stage-muted:#5c4a38; --stage-selected:#f0e4d0;
+  --pan:var(--solid); --surface:var(--solid); --surface-raised:var(--solid); --chip-surface:#f0e4d0;
+  --pan-2:#f0e4d0; --chat-surface:var(--solid);
+}
 </style>
 </head>
 <!-- Interactive mockup. Invented sample records. Not a live product. -->
