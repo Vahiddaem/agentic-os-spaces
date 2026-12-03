@@ -27,11 +27,17 @@
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify({ lang, theme })); } catch { /* ignore */ } };
   const T = (en, fa) => (lang === 'fa' ? fa : en);
 
+  function syncIframes() {
+    $$('iframe').forEach((f) => {
+      try { if (f.contentWindow && f.contentWindow.SalesmateSetLang) f.contentWindow.SalesmateSetLang(lang); } catch { /* ignore */ }
+    });
+  }
   function applyLang() {
     root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr';
     $$('option[data-en]').forEach((o) => { o.textContent = lang === 'fa' ? o.dataset.fa : o.dataset.en; });
     syncSubmitLabel();
     $$('[data-lang-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.langSet === lang)));
+    syncIframes();
   }
   function applyTheme() {
     root.dataset.theme = theme;
@@ -177,6 +183,7 @@
   }
 
   applyLang(); applyTheme(); bindChrome(); bindCtas(); bindForm();
+  $$('iframe').forEach((f) => f.addEventListener('load', syncIframes));
   logEvent('page_view');
   window.DemoDoorPublic = { SIGNUP_ENDPOINT, CONTACT, logEvent, EVENT_KEY, SIGNUP_KEY, THANKS, VERTICAL };
 })();

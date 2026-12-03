@@ -39,7 +39,7 @@ def short(name):
     s = name.split('·')[0].strip()
     if s.lower().startswith('the '):
         s = s[4:]
-    return s[:28]
+    return s
 
 
 def patch_cfg(cfg, cid):
@@ -55,30 +55,18 @@ def patch_cfg(cfg, cid):
     cfg['workspace_purpose'] = PURPOSE
     cfg['dock'] = (f"{c['name']} tools", f"ابزارهای {c['name_fa']}")
     roster = mvp_agents(cid)
-    helpers = list(cfg['helpers'])
-    for i, h in enumerate(helpers):
-        if i < len(roster):
-            a = roster[i]
-            # Keep the tool id (h[0]); show the library agent name; use the plain line as the helper description.
-            helpers[i] = [h[0], a['name'], a['name'], a.get('plain') or a['name'], a.get('plain') or a['name']]
-        else:
-            helpers[i] = [h[0],
-                          'Preview seat (not an MVP agent)',
-                          'صندلی پیش‌نمایش (عامل حداقل نیست)',
-                          'This seat is only in the scripted preview. It is not one of the library agents in the minimum set.',
-                          'این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده است. یکی از عامل‌های کتابخانه در مجموعهٔ حداقل نیست.']
-    cfg['helpers'] = helpers
+    from cv4 import agent_rows
+    rows = agent_rows(cid)
+    helpers = []
     shorts_en, shorts_fa = [], []
-    for i in range(len(cfg.get('shortNames') or [])):
-        if i < len(roster):
-            shorts_en.append(short(roster[i]['name']))
-            shorts_fa.append(short(roster[i]['name']))
-        else:
-            shorts_en.append('Preview')
-            shorts_fa.append('پیش‌نمایش')
-    if shorts_en:
-        cfg['shortNames'] = shorts_en
-        cfg['shortFa'] = shorts_fa
+    for i, (name, fa_name, fa_short, plain, fa_plain) in enumerate(rows):
+        hid = cfg['helpers'][i][0] if i < len(cfg['helpers']) else ('agent%s' % i)
+        helpers.append([hid, name, fa_name, plain, fa_plain])
+        shorts_en.append(short(name))
+        shorts_fa.append(fa_short)
+    cfg['helpers'] = helpers
+    cfg['shortNames'] = shorts_en
+    cfg['shortFa'] = shorts_fa
     return cfg
 
 
@@ -117,6 +105,40 @@ def scrub(h):
     return h
 
 
+def wire_lang_and_agents(h, helpers):
+    """Sync language with the parent landing page, and keep only the real agents."""
+    old = "const state = {lang:'en', card:0, tool:null, chat:false, agent:'sales', dialog:null, process:false, step:0};"
+    new = (
+        "const state = {lang:'en', card:0, tool:null, chat:false, agent:" + repr(helpers[0][0]) + ", dialog:null, process:false, step:0};\n"
+        "  (function syncLang(){ let lang='en'; try { const q=new URLSearchParams(location.search).get('lang');"
+        " if(q==='fa'||q==='en') lang=q; else if(window.parent&&window.parent!==window){ const pl=window.parent.document&&window.parent.document.documentElement.lang; if(pl==='fa'||pl==='en') lang=pl; } } catch(e) {}"
+        " state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; })();"
+    )
+    if old not in h:
+        raise SystemExit('state init not found')
+    h = h.replace(old, new, 1)
+    h = h.replace("helpers.find(row=>row[0]===id) || helpers[5]", "helpers.find(row=>row[0]===id) || helpers[0]")
+    hook_js = (
+        "window.SalesmateSetLang=function(lang){ if(lang!=='en'&&lang!=='fa')return;"
+        " state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr';"
+        " if(typeof render==='function') render(); if(window.SalesmatePanels&&window.SalesmatePanels.refresh) window.SalesmatePanels.refresh(); };"
+    )
+    # inject just before the last IIFE close of the workspace script
+    marker = "  window.SalesmateWorkspace = "
+    if marker not in h and "})();" in h:
+        # append before last </script> in file
+        idx = h.rfind("</script>")
+        h = h[:idx] + hook_js + "\n" + h[idx:]
+    else:
+        # try to place at end of last script by replacing a unique trailer
+        trailer = "})();\n    </script>"
+        # more reliable: insert before the final })(); of the last script
+        last = h.rfind("})();")
+        if last < 0:
+            raise SystemExit('no IIFE close to hook lang')
+        h = h[:last] + hook_js + "\n" + h[last:]
+    return h
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     raw = b.SRC.read_text(encoding='utf-8')
@@ -137,6 +159,10 @@ def build():
         h = set_purpose(h, *PURPOSE)
         h = to_paper(h, page)
         h = scrub(h)
+        h = h.replace('${esc(info.company)}', '${esc(local(info.company))}', 1)
+        h = h.replace("fact.textContent=summary.customer+' · '+summary.requestId;",
+                      "fact.textContent=(Array.isArray(summary.customer)?pick(...summary.customer):summary.customer)+' · '+summary.requestId;", 1)
+        h = wire_lang_and_agents(h, patched['helpers'])
         (OUT / patched['file']).write_text(h, encoding='utf-8')
     for f in sorted(OUT.glob('*.html')):
         print(f.name, f.stat().st_size)

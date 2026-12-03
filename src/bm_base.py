@@ -165,7 +165,7 @@ def fixtures_js(fx: dict) -> str:
     sample_js = (
         "{{id:{id}, company:{co}, title:[{t0},{t1}],text:[{x0},{x1}],service:{svc},file:{file}}}".format(
             id=js_str(sample["id"]),
-            co=js_str(sample["company"]),
+            co=(('['+js_str(sample['company'][0])+','+js_str(sample['company'][1])+']') if isinstance(sample['company'], (list, tuple)) else js_str(sample['company'])),
             t0=js_str(sample["title"][0]),
             t1=js_str(sample["title"][1]),
             x0=js_str(sample["text"][0]),

@@ -911,7 +911,7 @@ window.SMIcons = (() => {
     {id:"GR1", name:["Weekly review rhythm","ریتم بازبینی هفتگی"], family:"growth", maker:"Founder (sample)", unit:150, days:5, quality:93, scope:"ours"}
   ];
   const families = {"fit":["Find fit","یافتن تناسب"], "launch":["Launch & ignition","راه‌اندازی و جرقه"], "acquire":["Acquire","جذب"], "growth":["Growth rhythm","ریتم رشد"]};
-  const sample = {id:"GM-204", company:"Sample founder (mockup)", title:["Sample first-customer plan","طرح نمونهٔ مشتریان نخست"],text:["Choose a beachhead, test the offer, start one acquisition loop and agree one number to steer by. Start within 18 days. Invented brief for this mockup.","یک سرپل برگزینید، پیشنهاد را بیازمایید، یک حلقهٔ جذب آغاز کنید و بر یک عدد توافق کنید. شروع ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"plan",file:"sample-founder-brief.pdf"};
+  const sample = {id:"GM-204", company:["Sample founder (mockup)","بنیان‌گذار نمونه (پیش‌نمایش)"], title:["Sample first-customer plan","طرح نمونهٔ مشتریان نخست"],text:["Choose a beachhead, test the offer, start one acquisition loop and agree one number to steer by. Start within 18 days. Invented brief for this mockup.","یک سرپل برگزینید، پیشنهاد را بیازمایید، یک حلقهٔ جذب آغاز کنید و بر یک عدد توافق کنید. شروع ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"plan",file:"sample-founder-brief.pdf"};
   const options = [
     {id:"balanced",name:["Beachhead and first loop","سرپل و حلقهٔ نخست"],price:1900,lines:[["FT1", 1], ["LA1", 1], ["AC1", 1], ["GR1", 1]]},
     {id:"economy",name:["Lean start","شروع کم‌هزینه"],price:650,lines:[["FT2", 1], ["LA2", 1], ["GR1", 1]]}
@@ -1058,7 +1058,7 @@ function render(container,key,config={}){
       const entries=[["overview",w("Overview","نمای کلی")],["checks",w("Checks","بررسی‌ها")],["requirements",w("Requirements","الزامات")],["research",w("Experiment research","پژوهش آزمایش")]];
       let content="";
       if(state.section==="overview"){
-        content=section(local(info.title),`<p class="v-muted">${esc(info.company)} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
+        content=section(local(info.title),`<p class="v-muted">${esc(local(info.company))} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
         if(demo){
           content+=`<div class="v-metrics">${metric(w("Beachhead segments","بخش‌های سرپل"),num(1))}${metric(w("Weekly experiments","آزمایش‌های هفتگی"),num(3))}${metric(w("Test window","بازهٔ آزمون"),days(18))}</div>`
           +section(w("Brief assessment","ارزیابی بریف"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Replaying a scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده")}"></progress>${w("Replaying a scripted sample. Nothing is computed from your data…","بازپخش نمونهٔ از پیش نوشته‌شده. چیزی از داده‌های شما محاسبه نمی‌شود…")}</div>`:notice(w("One clarification remains. Confirm which number the team steers by before the weekly review.","یک ابهام باقی است. پیش از بازبینی هفتگی، عددی را که تیم با آن هدایت می‌شود مشخص کنید."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده"))}</div>`);
@@ -1621,7 +1621,8 @@ function render(container,key,config={}){
   const $ = id => document.getElementById(id);
   const workspace = document.querySelector('.workspace');
   const { icon, bot } = window.SMIcons;
-  const state = {lang:'en', card:0, tool:null, chat:false, agent:'sales', dialog:null, process:false, step:0};
+  const state = {lang:'en', card:0, tool:null, chat:false, agent:'bid', dialog:null, process:false, step:0};
+  (function syncLang(){ let lang='en'; try { const q=new URLSearchParams(location.search).get('lang'); if(q==='fa'||q==='en') lang=q; else if(window.parent&&window.parent!==window){ const pl=window.parent.document&&window.parent.document.documentElement.lang; if(pl==='fa'||pl==='en') lang=pl; } } catch(e) {} state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; })();
   if(new URLSearchParams(location.search).get('canvas')==='transparent')document.documentElement.dataset.canvas='transparent';
   const conversations = new Map();
   const waiting = new Set();
@@ -1650,22 +1651,14 @@ function render(container,key,config={}){
 
   // Each entry is a short public example for this offline interface.
   const helpers = [
-    ["bid","The Miss-It Survey · clustering agent","The Miss-It Survey · clustering agent","Reads what people actually do and say, and proposes who would be very disappointed if the product went away.","Reads what people actually do and say, and proposes who would be very disappointed if the product went away."],
-    ["market","The Design-Partner Bench · simulation agent","The Design-Partner Bench · simulation agent","Plays out which small set of first partners would shape a product many others would buy, so the founder spends scarce hours on the right pilots.","Plays out which small set of first partners would shape a product many others would buy, so the founder spends scarce hours on the right pilots."],
-    ["sourcing","The By-Hand Service · apprentice agent","The By-Hand Service · apprentice agent","Shadows each person delivering by hand, and offers to take a step only once it has repeated enough times.","Shadows each person delivering by hand, and offers to take a step only once it has repeated enough times."],
-    ["solutions","The North-Star Dial · analyst agents (living model of the business)","The North-Star Dial · analyst agents (living model of the business)","Puts one living model of the business in front of the team each week, so everyone steers by the same number.","Puts one living model of the business in front of the team each week, so everyone steers by the same number."],
-    ["margin","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["sales","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["delivery","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["coach","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["catalog","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["workflow","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["quality","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["records","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."]
+    ["bid","The Miss-It Survey","نظرسنجی ازدست‌دادن","Reads what people actually do and say, and proposes who would be very disappointed if the product went away.","می‌خواند مردم واقعاً چه می‌کنند و چه می‌گویند، و پیشنهاد می‌دهد چه کسانی اگر محصول نباشد بسیار ناامید می‌شوند."],
+    ["market","The Design-Partner Bench","نیمکت شریک طراحی","Plays out which small set of first partners would shape a product many others would buy, so the founder spends scarce hours on the right pilots.","بازی می‌کند کدام مجموعهٔ کوچک از نخستین شریکان محصولی را شکل می‌دهد که دیگران هم بخرند، تا بنیان‌گذار ساعت‌های کمیاب را روی پایلوت‌های درست بگذارد."],
+    ["sourcing","The By-Hand Service","خدمت دستی","Shadows each person delivering by hand, and offers to take a step only once it has repeated enough times.","سایه به سایه با هر کسی که دستی تحویل می‌دهد می‌ماند، و فقط وقتی پیشنهاد می‌کند گامی را بردارد که آن گام به اندازهٔ کافی تکرار شده باشد."],
+    ["solutions","The North-Star Dial","عقربهٔ ستارهٔ راهنما","Puts one living model of the business in front of the team each week, so everyone steers by the same number.","هر هفته یک مدل زندهٔ کسب‌وکار را پیش روی تیم می‌گذارد، تا همه با همان یک عدد مسیر را تنظیم کنند."]
   ];
-  const shortNames=["Miss-It Survey", "Design-Partner Bench", "By-Hand Service", "North-Star Dial", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview"];
-  const shortFa=["Miss-It Survey", "Design-Partner Bench", "By-Hand Service", "North-Star Dial", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];
-  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[5];
+  const shortNames=["Miss-It Survey", "Design-Partner Bench", "By-Hand Service", "North-Star Dial"];
+  const shortFa=["نظرسنجی ازدست‌دادن", "نیمکت شریک طراحی", "خدمت دستی", "عقربهٔ ستارهٔ راهنما"];
+  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[0];
   const agentName = (id=state.agent) => pick(...helper(id).slice(1,3));
   const tools = {
     hpx: ["Signals", "سیگنال‌ها", "market", "North Star signals", "سیگنال‌های ستارهٔ شمال"],
@@ -1766,7 +1759,7 @@ function render(container,key,config={}){
         const t=summary.requestTitle;
         article.querySelector('h2').textContent=Array.isArray(t)?pick(...t):t;
         if(summary.requestId!=="GM-204")article.querySelector('p').textContent=pick('Customer request','درخواست مشتری');
-        fact.textContent=summary.customer+' · '+summary.requestId;
+        fact.textContent=(Array.isArray(summary.customer)?pick(...summary.customer):summary.customer)+' · '+summary.requestId;
       }else if(key==='lom'){
         const money=new Intl.NumberFormat(state.lang,{style:'currency',currency:'USD',maximumFractionDigits:0});
         fact.textContent=pick('Configured test cost · ','هزینهٔ آزمون پیکربندی‌شده · ')+money.format(summary.cost);
@@ -1966,6 +1959,7 @@ function render(container,key,config={}){
   render();
 })();
 
+window.SalesmateSetLang=function(lang){ if(lang!=='en'&&lang!=='fa')return; state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; if(typeof render==='function') render(); if(window.SalesmatePanels&&window.SalesmatePanels.refresh) window.SalesmatePanels.refresh(); };
 </script>
 </body>
 </html>

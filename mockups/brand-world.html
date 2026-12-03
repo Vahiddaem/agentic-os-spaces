@@ -911,7 +911,7 @@ window.SMIcons = (() => {
     {id:"AG1", name:["Agent voice guide","راهنمای صدای عامل"], family:"agent", maker:"Sample provider", unit:500, days:22, quality:80, scope:"global"}
   ];
   const families = {"product":["Product","محصول"], "service":["Service","خدمت"], "space":["Space","فضا"], "communication":["Communication","ارتباط"], "human":["Human","انسان"], "agent":["Agent","عامل"]};
-  const sample = {id:"BW-204", company:"Sample company (mockup)", title:["Sample brand world, first touchpoints","دنیای برند نمونه، نخستین نقاط تماس"],text:["Make the identity, the shop counter, the service script and the staff guide look and feel like one brand. Rollout within 18 days. Invented brief for this mockup.","هویت، پیشخوان فروشگاه، متن خدمت و راهنمای کارکنان را یک‌پارچه کنید. استقرار ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"world",file:"sample-brand-brief.pdf"};
+  const sample = {id:"BW-204", company:["Sample company (mockup)","شرکت نمونه (پیش‌نمایش)"], title:["Sample brand world, first touchpoints","دنیای برند نمونه، نخستین نقاط تماس"],text:["Make the identity, the shop counter, the service script and the staff guide look and feel like one brand. Rollout within 18 days. Invented brief for this mockup.","هویت، پیشخوان فروشگاه، متن خدمت و راهنمای کارکنان را یک‌پارچه کنید. استقرار ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"world",file:"sample-brand-brief.pdf"};
   const options = [
     {id:"balanced",name:["Full touchpoint plan","طرح کامل نقاط تماس"],price:7200,lines:[["ID1", 1], ["PR1", 1], ["SP1", 1], ["SV1", 1], ["HM1", 1]]},
     {id:"economy",name:["Compact plan","طرح فشرده"],price:2700,lines:[["ID2", 1], ["SV1", 1], ["AG1", 1]]}
@@ -1058,7 +1058,7 @@ function render(container,key,config={}){
       const entries=[["overview",w("Overview","نمای کلی")],["checks",w("Checks","بررسی‌ها")],["requirements",w("Requirements","الزامات")],["research",w("Asset research","پژوهش دارایی")]];
       let content="";
       if(state.section==="overview"){
-        content=section(local(info.title),`<p class="v-muted">${esc(info.company)} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
+        content=section(local(info.title),`<p class="v-muted">${esc(local(info.company))} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
         if(demo){
           content+=`<div class="v-metrics">${metric(w("Touchpoints in scope","نقاط تماس در دامنه"),num(6))}${metric(w("Brand assets","دارایی‌های برند"),num(5))}${metric(w("Rollout limit","سقف استقرار"),days(18))}</div>`
           +section(w("Brief assessment","ارزیابی بریف"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Replaying a scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده")}"></progress>${w("Replaying a scripted sample. Nothing is computed from your data…","بازپخش نمونهٔ از پیش نوشته‌شده. چیزی از داده‌های شما محاسبه نمی‌شود…")}</div>`:notice(w("One clarification remains. Confirm who approves the brand world before the plan is shared.","یک ابهام باقی است. پیش از اشتراک طرح، تأییدکنندهٔ دنیای برند را مشخص کنید."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده"))}</div>`);
@@ -1621,7 +1621,8 @@ function render(container,key,config={}){
   const $ = id => document.getElementById(id);
   const workspace = document.querySelector('.workspace');
   const { icon, bot } = window.SMIcons;
-  const state = {lang:'en', card:0, tool:null, chat:false, agent:'sales', dialog:null, process:false, step:0};
+  const state = {lang:'en', card:0, tool:null, chat:false, agent:'bid', dialog:null, process:false, step:0};
+  (function syncLang(){ let lang='en'; try { const q=new URLSearchParams(location.search).get('lang'); if(q==='fa'||q==='en') lang=q; else if(window.parent&&window.parent!==window){ const pl=window.parent.document&&window.parent.document.documentElement.lang; if(pl==='fa'||pl==='en') lang=pl; } } catch(e) {} state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; })();
   if(new URLSearchParams(location.search).get('canvas')==='transparent')document.documentElement.dataset.canvas='transparent';
   const conversations = new Map();
   const waiting = new Set();
@@ -1650,22 +1651,17 @@ function render(container,key,config={}){
 
   // Each entry is a short public example for this offline interface.
   const helpers = [
-    ["bid","The Crowd’s Light · simulation agent","The Crowd’s Light · simulation agent","Plays out the year after the brand takes up a belief — pressure, boycotts, lost sales — before anyone chooses it.","Plays out the year after the brand takes up a belief — pressure, boycotts, lost sales — before anyone chooses it."],
-    ["market","The Belief Livery · listening agent","The Belief Livery · listening agent","Gathers what the people who live the belief say, in their own words, and ties it to the product. Nothing is published without their consent.","Gathers what the people who live the belief say, in their own words, and ties it to the product. Nothing is published without their consent."],
-    ["sourcing","The Way-of-Working Kit · design agent","The Way-of-Working Kit · design agent","Builds a walkable model of the format from the crowd’s own photos, purchases and places, and lets members walk through it and change it before anyone signs it off — so product, service, space, communication, people and agents can line up.","Builds a walkable model of the format from the crowd’s own photos, purchases and places, and lets members walk through it and change it before anyone signs it off — so product, service, space, communication, people and agents can line up."],
-    ["solutions","The Insider’s Camera · scene-mapping agent","The Insider’s Camera · scene-mapping agent","Maps everything the scene already makes — films, zines, mixes, long threads — and marks the stories members keep asking for that nobody tells, so the communication studio fills a gap instead of crowding out the scene’s own work.","Maps everything the scene already makes — films, zines, mixes, long threads — and marks the stories members keep asking for that nobody tells, so the communication studio fills a gap instead of crowding out the scene’s own work."],
-    ["margin","The Mascot Foundry · agent (drafts bibles from approved designs)","The Mascot Foundry · agent (drafts bibles from approved designs)","Drafts the design bible from approved designs, so a brand can be spread across products — toys, clothing, games, parks and partnerships — with a person approving which ones spread.","Drafts the design bible from approved designs, so a brand can be spread across products — toys, clothing, games, parks and partnerships — with a person approving which ones spread."],
-    ["sales","The Crew Patch · agent (core-member panel test)","The Crew Patch · agent (core-member panel test)","Tests a proposed change with a panel of core members and summarises their reaction before the badge or identity changes.","Tests a proposed change with a panel of core members and summarises their reaction before the badge or identity changes."],
-    ["delivery","The Purpose Shareholder · agent (published limits)","The Purpose Shareholder · agent (published limits)","Keeps a standing map of what the purpose will allow, and flags deals that would strip it before they are made.","Keeps a standing map of what the purpose will allow, and flags deals that would strip it before they are made."],
-    ["coach","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["catalog","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["workflow","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["quality","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["records","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."]
+    ["bid","The Crowd’s Light","نور جمع","Plays out the year after the brand takes up a belief — pressure, boycotts, lost sales — before anyone chooses it.","سال پس از برگزیدن یک باور را بازی می‌کند — فشار، تحریم، فروش ازدست‌رفته — پیش از آنکه کسی آن را انتخاب کند."],
+    ["market","The Belief Livery","جامهٔ باور","Gathers what the people who live the belief say, in their own words, and ties it to the product. Nothing is published without their consent.","آنچه کسانی که باور را زندگی می‌کنند با کلمات خودشان می‌گویند گرد می‌آورد و به محصول گره می‌زند. هیچ چیز بدون رضایت آن‌ها منتشر نمی‌شود."],
+    ["sourcing","The Way-of-Working Kit","بستهٔ شیوهٔ کار","Builds a walkable model of the format from the crowd’s own photos, purchases and places, and lets members walk through it and change it before anyone signs it off — so product, service, space, communication, people and agents can line up.","مدلی قابل‌قدم‌زدن از قالب می‌سازد، از عکس‌ها، خریدها و مکان‌های خود جمع، و می‌گذارد اعضا پیش از امضا در آن راه بروند و تغییرش دهند — تا محصول، خدمت، فضا، ارتباط، آدم‌ها و عامل‌ها هم‌راستا شوند."],
+    ["solutions","The Insider’s Camera","دوربین خودی","Maps everything the scene already makes — films, zines, mixes, long threads — and marks the stories members keep asking for that nobody tells, so the communication studio fills a gap instead of crowding out the scene’s own work.","هر آنچه صحنه همین حالا می‌سازد — فیلم، نشریه، میکس، رشته‌های بلند — را نقشه می‌کند و داستان‌هایی را علامت می‌زند که اعضا می‌خواهند و کسی نمی‌گوید، تا استودیوی ارتباط جای خالی را پر کند نه اینکه کار خود صحنه را کنار بزند."],
+    ["margin","The Mascot Foundry","کارگاه شخصیت","Drafts the design bible from approved designs, so a brand can be spread across products — toys, clothing, games, parks and partnerships — with a person approving which ones spread.","کتاب طرح را از طرح‌های تأییدشده پیش‌نویس می‌کند، تا یک برند در محصولات — اسباب‌بازی، پوشاک، بازی، پارک و شراکت — گسترش یابد، و یک انسان تأیید کند کدام‌ها گسترش یابند."],
+    ["sales","The Crew Patch","نشان خدمه","Tests a proposed change with a panel of core members and summarises their reaction before the badge or identity changes.","یک تغییر پیشنهادی را با پانلی از اعضای هسته می‌آزماید و واکنششان را خلاصه می‌کند، پیش از آنکه نشان یا هویت تغییر کند."],
+    ["delivery","The Purpose Shareholder","سهام‌دار هدف","Keeps a standing map of what the purpose will allow, and flags deals that would strip it before they are made.","نقشه‌ای ثابت از آنچه هدف اجازه می‌دهد نگه می‌دارد، و معامله‌هایی را که آن را تهی می‌کنند پیش از بسته شدن علامت می‌زند."]
   ];
-  const shortNames=["Crowd’s Light", "Belief Livery", "Way-of-Working Kit", "Insider’s Camera", "Mascot Foundry", "Crew Patch", "Purpose Shareholder", "Preview", "Preview", "Preview", "Preview", "Preview"];
-  const shortFa=["Crowd’s Light", "Belief Livery", "Way-of-Working Kit", "Insider’s Camera", "Mascot Foundry", "Crew Patch", "Purpose Shareholder", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];
-  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[5];
+  const shortNames=["Crowd’s Light", "Belief Livery", "Way-of-Working Kit", "Insider’s Camera", "Mascot Foundry", "Crew Patch", "Purpose Shareholder"];
+  const shortFa=["نور جمع", "جامهٔ باور", "بستهٔ شیوهٔ کار", "دوربین خودی", "کارگاه شخصیت", "نشان خدمه", "سهام‌دار هدف"];
+  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[0];
   const agentName = (id=state.agent) => pick(...helper(id).slice(1,3));
   const tools = {
     hpx: ["Pulse", "نبض", "market", "Consistency signals", "نشانه‌های هماهنگی"],
@@ -1766,7 +1762,7 @@ function render(container,key,config={}){
         const t=summary.requestTitle;
         article.querySelector('h2').textContent=Array.isArray(t)?pick(...t):t;
         if(summary.requestId!=="BW-204")article.querySelector('p').textContent=pick('Customer request','درخواست مشتری');
-        fact.textContent=summary.customer+' · '+summary.requestId;
+        fact.textContent=(Array.isArray(summary.customer)?pick(...summary.customer):summary.customer)+' · '+summary.requestId;
       }else if(key==='lom'){
         const money=new Intl.NumberFormat(state.lang,{style:'currency',currency:'USD',maximumFractionDigits:0});
         fact.textContent=pick('Configured build cost · ','هزینهٔ ساخت پیکربندی‌شده · ')+money.format(summary.cost);
@@ -1966,6 +1962,7 @@ function render(container,key,config={}){
   render();
 })();
 
+window.SalesmateSetLang=function(lang){ if(lang!=='en'&&lang!=='fa')return; state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; if(typeof render==='function') render(); if(window.SalesmatePanels&&window.SalesmatePanels.refresh) window.SalesmatePanels.refresh(); };
 </script>
 </body>
 </html>

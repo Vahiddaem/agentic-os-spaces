@@ -911,7 +911,7 @@ window.SMIcons = (() => {
     {id:"PT1", name:["Client council with a real say","شورای مشتریان با رأی واقعی"], family:"growth", maker:"Owner (sample)", unit:450, days:14, quality:90, scope:"ours"}
   ];
   const families = {"fit":["14 · Renewal","۱۴ · تمدید"], "launch":["15 · Expansion","۱۵ · گسترش"], "acquire":["16 · Advocacy","۱۶ · حمایت"], "growth":["17 · Partnership & community","۱۷ · مشارکت و جامعه"]};
-  const sample = {id:"CL-204", company:"Sample owner (mockup)", title:["Sample belonging plan","طرح نمونهٔ تعلق"],text:["Warn early before renewal, set up a client council with a real say and ask every customer for a review the same way. Start within 18 days. Invented brief for this mockup.","پیش از تمدید زود هشدار دهید، شورای مشتریان با رأی واقعی برپا کنید و از همهٔ مشتریان یکسان بازبینی بخواهید. شروع ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"plan",file:"sample-owner-brief.pdf"};
+  const sample = {id:"CL-204", company:["Sample owner (mockup)","مالک نمونه (پیش‌نمایش)"], title:["Sample belonging plan","طرح نمونهٔ تعلق"],text:["Warn early before renewal, set up a client council with a real say and ask every customer for a review the same way. Start within 18 days. Invented brief for this mockup.","پیش از تمدید زود هشدار دهید، شورای مشتریان با رأی واقعی برپا کنید و از همهٔ مشتریان یکسان بازبینی بخواهید. شروع ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"plan",file:"sample-owner-brief.pdf"};
   const options = [
     {id:"balanced",name:["Renew, ask and listen","تمدید، پرسش و شنیدن"],price:2100,lines:[["RN1", 1], ["AD1", 1], ["PT1", 1], ["EX1", 1]]},
     {id:"economy",name:["Lean start","شروع کم‌هزینه"],price:550,lines:[["RN1", 1], ["AD1", 1]]}
@@ -1058,7 +1058,7 @@ function render(container,key,config={}){
       const entries=[["overview",w("Overview","نمای کلی")],["checks",w("Checks","بررسی‌ها")],["requirements",w("Requirements","الزامات")],["research",w("Practice research","پژوهش رویهٔ کار")]];
       let content="";
       if(state.section==="overview"){
-        content=section(local(info.title),`<p class="v-muted">${esc(info.company)} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
+        content=section(local(info.title),`<p class="v-muted">${esc(local(info.company))} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
         if(demo){
           content+=`<div class="v-metrics">${metric(w("Renewal practices","رویه‌های تمدید"),num(1))}${metric(w("Review and referral practices","رویه‌های بازبینی و معرفی"),num(3))}${metric(w("Start window","بازهٔ شروع"),days(18))}</div>`
           +section(w("Brief assessment","ارزیابی بریف"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Replaying a scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده")}"></progress>${w("Replaying a scripted sample. Nothing is computed from your data…","بازپخش نمونهٔ از پیش نوشته‌شده. چیزی از داده‌های شما محاسبه نمی‌شود…")}</div>`:notice(w("One clarification remains. Confirm that every customer is asked the same way before the review goes out.","یک ابهام باقی است. پیش از ارسال بازبینی، تأیید کنید که از همهٔ مشتریان یکسان پرسیده می‌شود."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده"))}</div>`);
@@ -1621,7 +1621,8 @@ function render(container,key,config={}){
   const $ = id => document.getElementById(id);
   const workspace = document.querySelector('.workspace');
   const { icon, bot } = window.SMIcons;
-  const state = {lang:'en', card:0, tool:null, chat:false, agent:'sales', dialog:null, process:false, step:0};
+  const state = {lang:'en', card:0, tool:null, chat:false, agent:'bid', dialog:null, process:false, step:0};
+  (function syncLang(){ let lang='en'; try { const q=new URLSearchParams(location.search).get('lang'); if(q==='fa'||q==='en') lang=q; else if(window.parent&&window.parent!==window){ const pl=window.parent.document&&window.parent.document.documentElement.lang; if(pl==='fa'||pl==='en') lang=pl; } } catch(e) {} state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; })();
   if(new URLSearchParams(location.search).get('canvas')==='transparent')document.documentElement.dataset.canvas='transparent';
   const conversations = new Map();
   const waiting = new Set();
@@ -1650,22 +1651,16 @@ function render(container,key,config={}){
 
   // Each entry is a short public example for this offline interface.
   const helpers = [
-    ["bid","The Builders’ Chassis · simulation agent","The Builders’ Chassis · simulation agent","Plays out thousands of customers trying to finish real jobs, and maps where each attempt gets stuck, showing which openings — the parts of the domain — would unblock the most work, so others can build on those parts and the client owns the hub.","Plays out thousands of customers trying to finish real jobs, and maps where each attempt gets stuck, showing which openings — the parts of the domain — would unblock the most work, so others can build on those parts and the client owns the hub."],
-    ["market","The Many-Hands Canopy · welcome agent","The Many-Hands Canopy · welcome agent","Introduces each new member to someone nearby who has offered to welcome them, and stays with their questions until they have found their place.","Introduces each new member to someone nearby who has offered to welcome them, and stays with their questions until they have found their place."],
-    ["sourcing","The Client’s Chair · composition agent","The Client’s Chair · composition agent","Proposes a council whose members cover the range of situations decisions will touch, not only the largest.","Proposes a council whose members cover the range of situations decisions will touch, not only the largest."],
-    ["solutions","The Open Workbench · making agent","The Open Workbench · making agent","Runs a well-supported idea against real limits and returns the nearest version that can actually be made, for the contributor to accept or improve.","Runs a well-supported idea against real limits and returns the nearest version that can actually be made, for the contributor to accept or improve."],
-    ["margin","The Story Circle · agent (clusters and starter kits)","The Story Circle · agent (clusters and starter kits)","Reads members’ conversations, finds the topics and towns where small clusters are forming, and gets a starter kit or a venue offer to the first organiser before the cluster fades — so contributors and users can join each part.","Reads members’ conversations, finds the topics and towns where small clusters are forming, and gets a starter kit or a venue offer to the first organiser before the cluster fades — so contributors and users can join each part."],
-    ["sales","The Snapshot Wall · agent (buyer-view search)","The Snapshot Wall · agent (buyer-view search)","Searches the way a buyer would, and records what they actually find first — how recent, how real, how well answered.","Searches the way a buyer would, and records what they actually find first — how recent, how real, how well answered."],
-    ["delivery","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["coach","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["catalog","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["workflow","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["quality","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["records","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."]
+    ["bid","The Builders’ Chassis","شاسی سازندگان","Plays out thousands of customers trying to finish real jobs, and maps where each attempt gets stuck, showing which openings — the parts of the domain — would unblock the most work, so others can build on those parts and the client owns the hub.","هزاران مشتری را که می‌کوشند کارهای واقعی را تمام کنند بازی می‌کند و جایی را که هر تلاش گیر می‌کند نقشه می‌کند، و نشان می‌دهد کدام گشایش‌ها — بخش‌های حوزه — بیشترین کار را باز می‌کنند، تا دیگران روی آن بخش‌ها بسازند و مشتری مالک کانون باشد."],
+    ["market","The Many-Hands Canopy","سایبان دست‌های بسیار","Introduces each new member to someone nearby who has offered to welcome them, and stays with their questions until they have found their place.","هر عضو تازه را به کسی در نزدیکی که پیشنهاد خوشامدگویی داده معرفی می‌کند و کنار پرسش‌هایش می‌ماند تا جای خود را پیدا کند."],
+    ["sourcing","The Client’s Chair","صندلی مشتری","Proposes a council whose members cover the range of situations decisions will touch, not only the largest.","شورایی پیشنهاد می‌کند که اعضای آن گسترهٔ موقعیت‌هایی را که تصمیم‌ها به آن‌ها برمی‌خورد پوشش دهند، نه فقط بزرگ‌ترین‌ها."],
+    ["solutions","The Open Workbench","میز کار باز","Runs a well-supported idea against real limits and returns the nearest version that can actually be made, for the contributor to accept or improve.","یک ایدهٔ خوب‌پشتیبانی‌شده را در برابر محدودیت‌های واقعی می‌آزماید و نزدیک‌ترین نسخه‌ای را که واقعاً ساختنی است برمی‌گرداند، تا مشارکت‌کننده بپذیرد یا بهبود دهد."],
+    ["margin","The Story Circle","حلقهٔ داستان","Reads members’ conversations, finds the topics and towns where small clusters are forming, and gets a starter kit or a venue offer to the first organiser before the cluster fades — so contributors and users can join each part.","گفتگوهای اعضا را می‌خواند، موضوع‌ها و شهرهایی را که خوشه‌های کوچک در آن شکل می‌گیرند پیدا می‌کند، و پیش از محو شدن خوشه یک بستهٔ آغاز یا پیشنهاد مکان به نخستین برگزارکننده می‌رساند — تا مشارکت‌کنندگان و کاربران به هر بخش بپیوندند."],
+    ["sales","The Snapshot Wall","دیوار نمای لحظه","Searches the way a buyer would, and records what they actually find first — how recent, how real, how well answered.","همان‌طور که یک خریدار جست‌وجو می‌کند می‌جوید، و آنچه را واقعاً اول می‌بیند ثبت می‌کند — چقدر تازه، چقدر واقعی، چقدر خوب پاسخ‌داده‌شده."]
   ];
-  const shortNames=["Builders’ Chassis", "Many-Hands Canopy", "Client’s Chair", "Open Workbench", "Story Circle", "Snapshot Wall", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview"];
-  const shortFa=["Builders’ Chassis", "Many-Hands Canopy", "Client’s Chair", "Open Workbench", "Story Circle", "Snapshot Wall", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];
-  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[5];
+  const shortNames=["Builders’ Chassis", "Many-Hands Canopy", "Client’s Chair", "Open Workbench", "Story Circle", "Snapshot Wall"];
+  const shortFa=["شاسی سازندگان", "سایبان دست‌های بسیار", "صندلی مشتری", "میز کار باز", "حلقهٔ داستان", "دیوار نمای لحظه"];
+  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[0];
   const agentName = (id=state.agent) => pick(...helper(id).slice(1,3));
   const tools = {
     hpx: ["Signals", "نشانه‌ها", "market", "Belonging signals", "نشانه‌های تعلق"],
@@ -1766,7 +1761,7 @@ function render(container,key,config={}){
         const t=summary.requestTitle;
         article.querySelector('h2').textContent=Array.isArray(t)?pick(...t):t;
         if(summary.requestId!=="CL-204")article.querySelector('p').textContent=pick('Customer request','درخواست مشتری');
-        fact.textContent=summary.customer+' · '+summary.requestId;
+        fact.textContent=(Array.isArray(summary.customer)?pick(...summary.customer):summary.customer)+' · '+summary.requestId;
       }else if(key==='lom'){
         const money=new Intl.NumberFormat(state.lang,{style:'currency',currency:'USD',maximumFractionDigits:0});
         fact.textContent=pick('Configured run cost · ','هزینهٔ اجرا پیکربندی‌شده · ')+money.format(summary.cost);
@@ -1966,6 +1961,7 @@ function render(container,key,config={}){
   render();
 })();
 
+window.SalesmateSetLang=function(lang){ if(lang!=='en'&&lang!=='fa')return; state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; if(typeof render==='function') render(); if(window.SalesmatePanels&&window.SalesmatePanels.refresh) window.SalesmatePanels.refresh(); };
 </script>
 </body>
 </html>

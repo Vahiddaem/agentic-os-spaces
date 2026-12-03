@@ -910,7 +910,7 @@ window.SMIcons = (() => {
     {id:"ST1", name:["Per person plus AI use","به‌ازای فرد به‌علاوهٔ مصرف هوش مصنوعی"], family:"seat", maker:"Studio (sample)", unit:120, days:9, quality:87, scope:"ours"}
   ];
   const families = {"usage":["Usage-based","مصرف‌محور"], "outcome":["Outcome-based","نتیجه‌محور"], "seat":["Per person plus AI use","به‌ازای فرد به‌علاوهٔ مصرف هوش مصنوعی"]};
-  const sample = {id:"RV-204", company:"Sample company (mockup)", title:["Sample pricing for a service","قیمت‌گذاری نمونه برای یک خدمت"],text:["Choose how the business earns, set plans and prices, and write what counts as a result into the contract. Test within 18 days. Invented brief for this mockup.","شیوهٔ کسب درآمد را برگزینید، طرح‌ها و قیمت‌ها را تعیین کنید و آنچه نتیجه به‌شمار می‌آید را در قرارداد بنویسید. آزمون ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"model",file:"sample-pricing-brief.pdf"};
+  const sample = {id:"RV-204", company:["Sample company (mockup)","شرکت نمونه (پیش‌نمایش)"], title:["Sample pricing for a service","قیمت‌گذاری نمونه برای یک خدمت"],text:["Choose how the business earns, set plans and prices, and write what counts as a result into the contract. Test within 18 days. Invented brief for this mockup.","شیوهٔ کسب درآمد را برگزینید، طرح‌ها و قیمت‌ها را تعیین کنید و آنچه نتیجه به‌شمار می‌آید را در قرارداد بنویسید. آزمون ظرف ۱۸ روز. بریف ساختگی برای این پیش‌نمایش."],service:"model",file:"sample-pricing-brief.pdf"};
   const options = [
     {id:"balanced",name:["Three-plan model","مدل سه‌طرحی"],price:610,lines:[["US1", 1], ["MP1", 1], ["OC1", 1]]},
     {id:"economy",name:["Single usage plan","یک طرح مصرفی"],price:95,lines:[["US2", 1]]}
@@ -1057,7 +1057,7 @@ function render(container,key,config={}){
       const entries=[["overview",w("Overview","نمای کلی")],["checks",w("Checks","بررسی‌ها")],["requirements",w("Requirements","الزامات")],["research",w("Component research","پژوهش مؤلفه")]];
       let content="";
       if(state.section==="overview"){
-        content=section(local(info.title),`<p class="v-muted">${esc(info.company)} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
+        content=section(local(info.title),`<p class="v-muted">${esc(local(info.company))} · ${esc(info.id)}</p><p>${esc(local(info.text))}</p>`);
         if(demo){
           content+=`<div class="v-metrics">${metric(w("Models in scope","مدل‌ها در دامنه"),num(3))}${metric(w("Plans to test","طرح‌ها برای آزمون"),num(2))}${metric(w("Test window","بازهٔ آزمون"),days(18))}</div>`
           +section(w("Pricing brief assessment","ارزیابی بریف قیمت‌گذاری"),state.busy?`<div class="v-line" role="status"><progress class="v-progress" aria-label="${w("Replaying a scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده")}"></progress>${w("Replaying a scripted sample. Nothing is computed from your data…","بازپخش نمونهٔ از پیش نوشته‌شده. چیزی از داده‌های شما محاسبه نمی‌شود…")}</div>`:notice(w("One clarification remains. Confirm how the contract defines a result before the plan set is shared.","یک ابهام باقی است. پیش از اشتراک مجموعه طرح، تعریف قرارداد از «نتیجه» را مشخص کنید."))+`<div class="v-actions">${button("desk-tab",w("Inspect checks","مشاهده بررسی‌ها"),{value:"checks",primary:true})}${button("replay",w("Replay scripted sample","بازپخش نمونهٔ از پیش نوشته‌شده"))}</div>`);
@@ -1620,7 +1620,8 @@ function render(container,key,config={}){
   const $ = id => document.getElementById(id);
   const workspace = document.querySelector('.workspace');
   const { icon, bot } = window.SMIcons;
-  const state = {lang:'en', card:0, tool:null, chat:false, agent:'sales', dialog:null, process:false, step:0};
+  const state = {lang:'en', card:0, tool:null, chat:false, agent:'bid', dialog:null, process:false, step:0};
+  (function syncLang(){ let lang='en'; try { const q=new URLSearchParams(location.search).get('lang'); if(q==='fa'||q==='en') lang=q; else if(window.parent&&window.parent!==window){ const pl=window.parent.document&&window.parent.document.documentElement.lang; if(pl==='fa'||pl==='en') lang=pl; } } catch(e) {} state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; })();
   if(new URLSearchParams(location.search).get('canvas')==='transparent')document.documentElement.dataset.canvas='transparent';
   const conversations = new Map();
   const waiting = new Set();
@@ -1649,22 +1650,16 @@ function render(container,key,config={}){
 
   // Each entry is a short public example for this offline interface.
   const helpers = [
-    ["bid","The Result Scale · attribution agent","The Result Scale · attribution agent","Works out, from the customer’s own operation, how much of a result the business really caused, before that result is put on sale.","Works out, from the customer’s own operation, how much of a result the business really caused, before that result is put on sale."],
-    ["market","The Venture Nursery · two agents (for / against each bet)","The Venture Nursery · two agents (for / against each bet)","Before the weekly review, one agent argues to continue and the other to kill, from the sprint evidence. A person decides.","Before the weekly review, one agent argues to continue and the other to kill, from the sprint evidence. A person decides."],
-    ["sourcing","The Venture Nursery · agent (founder match on a working bet)","The Venture Nursery · agent (founder match on a working bet)","Builds a rough working version of each bet that passes its sprint, and lets candidate founders choose by using and improving it for a paid week, so internal and external founders are matched on work done, not on interviews.","Builds a rough working version of each bet that passes its sprint, and lets candidate founders choose by using and improving it for a paid week, so internal and external founders are matched on work done, not on interviews."],
-    ["solutions","The Federation Hall · agent (capital-request ranking)","The Federation Hall · agent (capital-request ranking)","Ranks each venture’s request for capital by return. A person decides the allocations.","Ranks each venture’s request for capital by return. A person decides the allocations."],
-    ["margin","The Winter Reserve · team agents (bid for cash monthly)","The Winter Reserve · team agents (bid for cash monthly)","Each month, teams bid for a share of the cash the business can actually afford to spend.","Each month, teams bid for a share of the cash the business can actually afford to spend."],
-    ["sales","The Founder’s Key Chain · funding agent","The Founder’s Key Chain · funding agent","Lists every way to raise the same money and prices each in votes given up, so founders choose by the cost in control, not only the cost in money.","Lists every way to raise the same money and prices each in votes given up, so founders choose by the cost in control, not only the cost in money."],
-    ["delivery","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["coach","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["catalog","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["workflow","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["quality","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."],
-    ["records","Open seat (not set up in this preview)","صندلی خالی (در این پیش‌نمایش راه‌اندازی نشده)","This seat only exists in the scripted preview. It is not set up here.","این صندلی فقط در پیش‌نمایش از پیش نوشته‌شده وجود دارد و در اینجا راه‌اندازی نشده است."]
+    ["bid","The Result Scale","ترازوی نتیجه","Works out, from the customer’s own operation, how much of a result the business really caused, before that result is put on sale.","از روی کار خود مشتری می‌سنجد کسب‌وکار واقعاً چقدر از یک نتیجه را سبب شده، پیش از آنکه آن نتیجه به فروش گذاشته شود."],
+    ["market","The Venture Nursery (weekly review)","پرورشگاه سرمایه‌گذاری (بازبینی هفتگی)","Before the weekly review, one agent argues to continue and the other to kill, from the sprint evidence. A person decides.","پیش از بازبینی هفتگی، یک عامل از شواهد اسپرینت برای ادامه استدلال می‌کند و دیگری برای توقف. یک انسان تصمیم می‌گیرد."],
+    ["sourcing","The Venture Nursery (founder match)","پرورشگاه سرمایه‌گذاری (جورسازی بنیان‌گذار)","Builds a rough working version of each bet that passes its sprint, and lets candidate founders choose by using and improving it for a paid week, so internal and external founders are matched on work done, not on interviews.","نسخهٔ کاری خامی از هر شرطی که اسپرینت را پشت سر می‌گذارد می‌سازد و می‌گذارد نامزدهای بنیان‌گذاری با استفاده و بهبود آن در یک هفتهٔ پرداخت‌شده انتخاب کنند، تا بنیان‌گذاران درونی و بیرونی بر پایهٔ کار انجام‌شده جور شوند، نه مصاحبه."],
+    ["solutions","The Federation Hall","تالار فدراسیون","Ranks each venture’s request for capital by return. A person decides the allocations.","درخواست سرمایهٔ هر سرمایه‌گذاری را بر پایهٔ بازده رتبه‌بندی می‌کند. یک انسان دربارهٔ تخصیص‌ها تصمیم می‌گیرد."],
+    ["margin","The Winter Reserve","ذخیرهٔ زمستان","Each month, teams bid for a share of the cash the business can actually afford to spend.","هر ماه، تیم‌ها برای سهمی از نقدینگی‌ای که کسب‌وکار واقعاً می‌تواند خرج کند پیشنهاد می‌گذارند."],
+    ["sales","The Founder’s Key Chain","جاکلیدی بنیان‌گذار","Lists every way to raise the same money and prices each in votes given up, so founders choose by the cost in control, not only the cost in money.","هر راه جمع‌کردن همان پول را فهرست می‌کند و هر کدام را بر حسب رأی‌های واگذارشده قیمت می‌گذارد، تا بنیان‌گذاران بر پایهٔ بهای کنترل انتخاب کنند، نه فقط بهای پول."]
   ];
-  const shortNames=["Result Scale", "Venture Nursery", "Venture Nursery", "Federation Hall", "Winter Reserve", "Founder’s Key Chain", "Preview", "Preview", "Preview", "Preview", "Preview", "Preview"];
-  const shortFa=["Result Scale", "Venture Nursery", "Venture Nursery", "Federation Hall", "Winter Reserve", "Founder’s Key Chain", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش", "پیش‌نمایش"];
-  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[5];
+  const shortNames=["Result Scale", "Venture Nursery (weekly review)", "Venture Nursery (founder match)", "Federation Hall", "Winter Reserve", "Founder’s Key Chain"];
+  const shortFa=["ترازوی نتیجه", "پرورشگاه (بازبینی)", "پرورشگاه (جورسازی)", "تالار فدراسیون", "ذخیرهٔ زمستان", "جاکلیدی بنیان‌گذار"];
+  const helper = (id=state.agent) => helpers.find(row=>row[0]===id) || helpers[0];
   const agentName = (id=state.agent) => pick(...helper(id).slice(1,3));
   const tools = {
     hpx: ["Price signals", "نشانه‌های قیمت", "market", "Sample signals", "نشانه‌های نمونه"],
@@ -1765,7 +1760,7 @@ function render(container,key,config={}){
         const t=summary.requestTitle;
         article.querySelector('h2').textContent=Array.isArray(t)?pick(...t):t;
         if(summary.requestId!=="RV-204")article.querySelector('p').textContent=pick('Customer request','درخواست مشتری');
-        fact.textContent=summary.customer+' · '+summary.requestId;
+        fact.textContent=(Array.isArray(summary.customer)?pick(...summary.customer):summary.customer)+' · '+summary.requestId;
       }else if(key==='lom'){
         const money=new Intl.NumberFormat(state.lang,{style:'currency',currency:'USD',maximumFractionDigits:0});
         fact.textContent=pick('Configured cost to serve · ','هزینهٔ ارائه پیکربندی‌شده · ')+money.format(summary.cost);
@@ -1965,6 +1960,7 @@ function render(container,key,config={}){
   render();
 })();
 
+window.SalesmateSetLang=function(lang){ if(lang!=='en'&&lang!=='fa')return; state.lang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr'; if(typeof render==='function') render(); if(window.SalesmatePanels&&window.SalesmatePanels.refresh) window.SalesmatePanels.refresh(); };
 </script>
 </body>
 </html>

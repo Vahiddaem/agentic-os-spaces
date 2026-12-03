@@ -256,15 +256,22 @@ def thanks_payload():
     return out
 
 
-# agents shown in the OS section: name and one plain line (English; the names are product names)
+# agents shown in the OS section: bilingual name + plain line
+import agent_fa as _agent_fa
+
+def display_name(a):
+    name = a['name'].split(' \u00b7 ')[0]
+    if 'founder match' in a['name']:
+        name += ' (founder match)'
+    elif 'for / against' in a['name']:
+        name += ' (weekly review)'
+    return name
+
 def agent_rows(cid):
     rows = []
     for a in C.agents(cid):
-        name = a['name'].split(' \u00b7 ')[0]
-        if 'founder match' in a['name']:
-            name += ' (founder match)'
-        elif 'for / against' in a['name']:
-            name += ' (weekly review)'
+        name = display_name(a)
         plain = a['plain'].replace(' in this library card,', '').replace('in this library card, ', '')
-        rows.append((name, plain))
+        fa_name, fa_short, fa_plain = _agent_fa.pack(name)
+        rows.append((name, fa_name, fa_short, plain, fa_plain))
     return rows

@@ -200,7 +200,7 @@ def form_block(vid):
            ("A few lines in your own words. Needed for an application; optional for the waitlist.",
             "چند خط با کلمات خودتان. برای درخواست لازم است؛ برای فهرست انتظار اختیاری."))}
       {fld(("When do you need it? (optional)", "کی لازم دارید؟ (اختیاری)"), '<input name="when" type="text" maxlength="120">')}
-      <label class="hp" aria-hidden="true">Leave blank<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="hp" aria-hidden="true">{L("Leave blank", "خالی بگذارید")}<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="form-status" id="form-status" role="alert" aria-live="assertive" hidden></div>
       <div class="form-actions"><button class="btn primary cut" data-cut="btn" type="submit" id="submit-btn" data-en="Send" data-fa="ارسال">{L("Send", "ارسال")}</button></div>
     </form>
@@ -225,7 +225,7 @@ def pillars(items):
 
 
 def agent_list(cid):
-    rows = ''.join(f'<div class="agent"><b>{bot()}<span>{esc(n)}</span></b><p>{esc(p)}</p></div>' for n, p in V.agent_rows(cid))
+    rows = ''.join(f'<div class="agent"><b>{bot()}<span>{L(n, fn)}</span></b><p>{L(p, fp)}</p></div>' for n, fn, _fs, p, fp in V.agent_rows(cid))
     return f'<div class="agent-list">{rows}</div>'
 
 
@@ -321,7 +321,7 @@ def hub_page():
     out.append(sec('circles', ('The four circles', 'چهار دایره'), H['circles_h'], H['circles_intro'], f'<div class="grid g2">{"".join(folds)}</div>'))
     tl = []
     for cid in C.ORDER:
-        names = ''.join(f'<li>{bot()}<span>{esc(n)}</span></li>' for n, _ in V.agent_rows(cid))
+        names = ''.join(f'<li>{bot()}<span>{L(n, fn)}</span></li>' for n, fn, _fs, _p, _fp in V.agent_rows(cid))
         k = len(V.agent_rows(cid))
         cnt = (f'{k} agents in the preview', f'{k} عامل در پیش‌نمایش')
         tl.append(f'''<article class="cut tile ostile tone-{cid}" data-cut="card"><h3>{t(name_pair(cid))}</h3><p class="cnt">{t(cnt)}</p><ul>{names}</ul><a class="textlink" href="{FILE_OF[cid]}#os" data-cta="os-{cid}">{L("See the preview", "دیدن پیش‌نمایش")} <span class="arr">→</span></a></article>''')

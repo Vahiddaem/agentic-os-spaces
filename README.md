@@ -15,8 +15,8 @@ The home page is the Alia Flow hub, linking four circles. Each circle has its ow
 
 Two ways in: work with us (apply for a 30-minute call; $15,000 a month, about three months' setup) or join the waitlist for an on-premises OS (from $100,000, no date, no self-serve access today). There is no booking link. The form is the application; we read every application and choose whom to call. Nothing is charged on these pages.
 
-Form: Formsubmit alias `https://formsubmit.co/ajax/96e7fcb2e5fe8e480a42a85c22716b13`. The first activation was bound to a local preview host; the public GitHub Pages host may need a separate activation before live submissions are forwarded. Failed-send contact: Vahid.daeminanloo@gmail.com.
+Form: Formsubmit alias `https://formsubmit.co/ajax/96e7fcb2e5fe8e480a42a85c22716b13`. Formsubmit is activated for the public GitHub Pages host (https://vahiddaem.github.io/) as well as the earlier local preview host. Failed-send contact: Vahid.daeminanloo@gmail.com.
 
-Theme: SalesMate Paper, recoloured per circle. Language: English / Persian.
+Theme: SalesMate Paper, recoloured per circle. Language: English / Persian; the language toggle translates the pages and the OS previews. Each circle mockup shows exactly the agents described on that page (First Harbour 4, Brand World 7, Kingdom 6, Civilization 6).
 
 Rebuild: `cd src && python3 build_mockups_v4.py && python3 build_v4.py`.
