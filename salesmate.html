@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="emerald" data-page="sm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SalesMate: agents and people running your sales operation together, on your own servers. Working today in our own setup. Available for pilots and early access. The on-premise version is still in testing, so it is not generally available yet. No payment is taken.">
+<title>SalesMate · Agentic OS</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b data-i18n="brand">Agentic OS</b><small data-i18n="brandSub">Spaces for people and agents</small></a>
+    <nav class="nav" aria-label="Spaces"><a href="index.html" data-i18n="spaces">Spaces</a><a href="salesmate.html" aria-current="page">SalesMate</a><a href="marketing-branding.html">Marketing &amp; Branding</a><a href="artist-studio.html">Artist Studio</a><a href="customer-support.html">Customer Support desk</a></nav>
+    <div class="chrome">
+      <div class="seg" role="group" aria-label="Appearance">
+        <button type="button" data-theme-set="emerald" aria-pressed="true">Emerald</button>
+        <button type="button" data-theme-set="paper">Paper</button>
+      </div>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-set="fa">فا</button>
+      </div>
+      <a class="btn btn-primary" href="#early-access" data-cta="early" data-i18n="early">Early access</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">SalesMate · Available for pilots and early access</span><h1 data-i18n="headline">SalesMate: agents and people running your sales operation together, on your own servers.</h1><div class="promise-lines"><p data-i18n="promise">Agents handle the follow-ups, offers and pipeline notes; your team approves every step.</p><p data-i18n="promise2">Working today in our own setup. Available for pilots and early access. The on-premise version is still in testing, so it is not generally available yet. No payment is taken.</p></div><p class="muted" style="margin-top:14px">For sales and revenue-operations leads at small and mid-sized B2B firms that want their sales data to stay on their own servers.</p><div class="hero-actions"><a class="btn btn-primary" href="#early-access" data-cta="early">Join the early-access list</a><a class="btn" href="#try-space" data-i18n="tryHeading">Try the space</a></div></div><div class="hero-aside"><figure class="film">
+  <button type="button" class="film-poster" aria-expanded="false" aria-controls="shot-list">
+    <span class="play" aria-hidden="true">▶</span>
+    <strong data-i18n="filmTitle">SalesMate demo film</strong>
+    <span class="sub" data-i18n="filmSub">About three minutes · storyboard draft</span>
+    <span class="sub" data-story-toggle data-i18n="openStory">Show the shot list</span>
+  </button>
+  <figcaption data-i18n="filmCaption">The film has not been recorded yet. It will show agents and a human team running a sales operation, using invented sample data. It is the shared proof on every space page.</figcaption>
+  <ul class="shots" id="shot-list" hidden><li><b>0:00–0:20</b><span><strong>The Monday pile</strong> — A sales lead facing follow-ups, tender emails and pipeline notes. <i class="muted">(Human)</i></span></li><li><b>0:20–0:50</b><span><strong>The space opens</strong> — The Agentic OS space: a team of agent faces beside the people, work cards in a deck. <i class="muted">(Agents + human)</i></span></li><li><b>0:50–1:30</b><span><strong>A tender arrives</strong> — An agent reads the tender, drafts the offer; the human reviews and approves. <i class="muted">(Agent drafts, human gates)</i></span></li><li><b>1:30–2:10</b><span><strong>Working together</strong> — Chat in context: the human asks, the agent answers; hand-offs between agents. <i class="muted">(Agents + human)</i></span></li><li><b>2:10–2:35</b><span><strong>On your own servers</strong> — The same space running on-premise. Caption: “On-premise testing is planned for early 2027.” <i class="muted">(Agents)</i></span></li><li><b>2:35–3:00</b><span><strong>The honest close</strong> — Caption: “Other spaces are not built yet. Tell us which one you want.” Show the early-access buttons. <i class="muted">(Human)</i></span></li></ul>
+</figure></div></div></section>
+<section class="section" id="team"><div class="wrap"><h2 data-i18n="teamHeading">What your team of agents and people would do</h2><p class="lede muted" data-i18n="teamLeadBuilt">These are the roles in the SalesMate space. A person approves every step that goes out.</p><div class="agents" id="agent-grid"><!-- filled also as static fallback below, enhanced by shared.js preview --></div><p class="agent-note muted">Each face is a role in the space. Click a face in the preview to read what it would do. A person stays at the gate for anything sent in your name.</p></div></section>
+<section class="section" id="try-space"><div class="wrap"><h2 data-i18n="tryHeading">Try the space</h2><p class="lede muted" data-i18n="tryLeadBuilt">An interactive preview of the SalesMate space. Sample records are invented. It is not connected to a live system.</p><div class="try-bar"><a class="btn" href="mockups/salesmate.html" data-i18n="openFull">Open full screen</a></div><div class="try-frame"><iframe title="SalesMate space preview" src="mockups/salesmate.html?canvas=transparent" loading="lazy" referrerpolicy="no-referrer"></iframe></div><p class="caption" data-i18n="tryCaption">Invented sample records. Nothing here is a live customer record or a finished product.</p></div></section>
+<section class="section" id="preview"><div class="wrap"><h2 data-i18n="previewHeading">A look inside the space</h2><p class="lede muted" data-i18n="previewLeadBuilt">A compact preview in the SalesMate design language, using invented sample data. It is not connected to a live system.</p><div class="preview-stage" id="space-preview"><nav class="preview-team" aria-label="Agent team"></nav><div class="preview-deck"></div><aside class="preview-detail"><p class="muted">Choose a work card to read the sample. All records here are invented.</p></aside></div><p class="caption">Sample data · compact preview of the space. Nothing here is a live customer record.</p></div></section>
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 data-i18n="howHeading">How a space works</h2>
+    <p class="lede muted">The same three rules on every space. Nothing here is a customer count or a claim of who already uses it.</p>
+    <div class="steps"><article class="step"><em>1</em><h3>A space is configured</h3><p class="muted">People and agents share a desk set up for one kind of work — sales, marketing, a studio, or a support desk.</p></article><article class="step"><em>2</em><h3>Agents draft, people approve</h3><p class="muted">Agents prepare the next step. Anything sent in your name waits for a person.</p></article><article class="step"><em>3</em><h3>On your servers</h3><p class="muted">The design is for data to stay on your own servers. An on-premise data-centre test is planned for early 2027 (date to be confirmed).</p></article></div>
+  </div>
+</section><section class="section" id="plans"><div class="wrap"><h2 data-i18n="plansHeading">Plans and prices</h2><p class="lede muted" data-i18n="plansLead">Pick the plan you would want. Each click is counted as interest. Nothing is charged, and no deposit is taken.</p><div class="plans"><button type="button" class="plan" data-plan="one-space" aria-pressed="false"><h3>One sales space</h3><p class="price">$300<small>/ month</small></p><p class="draft-tag">Draft price, to be confirmed</p><p class="muted">A configured sales space for your team, on your servers once the on-premise version is ready. Today this is early access and pilots.</p></button><button type="button" class="plan" data-plan="pilot" aria-pressed="false"><h3>Paid pilot</h3><p class="price">Talk to us</p><p class="muted">Nothing is charged on this page.</p><p class="muted">A scoped pilot with written success criteria, agreed with you. No charge is taken on this page.</p></button></div><p class="plan-picked" id="plan-picked" hidden></p></div></section>
+<section class="section" id="early-access">
+  <div class="wrap">
+    <h2 data-i18n="formHeading">Get early access</h2>
+    <p class="lede muted" data-i18n="formLeadBuilt">Join the list for pilots and early access. We will write with honest news. No payment is taken on this page.</p>
+    <p class="policy" data-i18n="footerPolicy">No money is taken for anything that cannot be refunded within a day. This page takes no payment and no deposit.</p>
+    <div class="form-card" style="margin-top:18px">
+      <form id="signup-form" action="#" method="post" novalidate>
+        <div class="fields">
+          <label class="field"><span data-i18n="name">Name</span><input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+          <label class="field"><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+          <label class="field"><span data-i18n="company">Company or studio (optional)</span><input name="company" type="text" autocomplete="organization" maxlength="160"></label>
+          <label class="field"><span data-i18n="role">Your role (optional)</span><input name="role" type="text" autocomplete="organization-title" maxlength="120"></label>
+        </div>
+        <label class="field"><span data-i18n="need">What would you use it for?</span>
+          <textarea name="need" maxlength="2000" required rows="4"></textarea>
+          <small class="muted" data-i18n="needHint">A few lines about the work this space should do. This is how we learn the need behind a sign-up.</small>
+        </label>
+        <label class="hp" aria-hidden="true">Leave blank<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="form-err" id="form-err" role="alert"></p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" data-i18n="submit">Request early access</button>
+        </div>
+      </form>
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <h3 data-i18n="thanksTitle">Thank you. You are on the list.</h3>
+        <p data-i18n="thanksBody">We stored your request in this browser. When a capture endpoint is connected, requests also go to the Demo Door so we can write back with honest news. No payment was taken.</p>
+      </div>
+    </div>
+  </div>
+</section></main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n="footerPolicy">No money is taken for anything that cannot be refunded within a day. This page takes no payment and no deposit.</p>
+    <p data-i18n="footerNote">These are promise pages for configured spaces on the Agentic OS. SalesMate is one space on the shelf, available for pilots and early access. The other spaces will be built only if enough people ask.</p>
+    <nav><a href="index.html">Agentic OS</a><a href="salesmate.html">SalesMate</a><a href="marketing-branding.html">Marketing &amp; Branding</a><a href="artist-studio.html">Artist Studio</a><a href="customer-support.html">Customer Support desk</a></nav>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="shared.js"></script>
+</body>
+</html>
